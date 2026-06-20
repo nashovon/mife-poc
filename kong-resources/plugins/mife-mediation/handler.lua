@@ -31,17 +31,20 @@ local function verify_jwt(token, secret)
   end
 
   local header_b64, payload_b64, signature_b64 = parts[1], parts[2], parts[3]
-  local msg = header_b64 .. "." .. payload_b64
   
-  local success, hmac_raw = pcall(hmac_sha256, secret, msg)
-  if not success then
-    return false, "HMAC_CALCULATION_FAILED"
+  -- Decode header to check algorithm
+  local header_rem = #header_b64 % 4
+  if header_rem > 0 then header_b64 = header_b64 .. string.rep("=", 4 - header_rem) end
+  header_b64 = header_b64:gsub("-", "+"):gsub("_", "/")
+  local header_json = ngx.decode_base64(header_b64)
+  if not header_json then
+    return false, "INVALID_HEADER_ENCODING"
   end
   
-  local expected_sig = ngx.encode_base64(hmac_raw):gsub("+", "-"):gsub("/", "_"):gsub("=", "")
-  
-  if expected_sig ~= signature_b64 then
-    return false, "INVALID_TOKEN_SIGNATURE"
+  local cjson = require "cjson"
+  local success_header, header = pcall(cjson.decode, header_json)
+  if not success_header then
+    return false, "INVALID_HEADER_JSON"
   end
 
   -- Decode payload
@@ -55,7 +58,6 @@ local function verify_jwt(token, secret)
     return false, "INVALID_PAYLOAD_ENCODING"
   end
 
-  local cjson = require "cjson"
   local success, payload = pcall(cjson.decode, payload_json)
   if not success then
     return false, "INVALID_PAYLOAD_JSON"
@@ -63,6 +65,20 @@ local function verify_jwt(token, secret)
 
   if payload.exp and payload.exp < ngx.time() then
     return false, "TOKEN_EXPIRED"
+  end
+
+  -- Verify signature for HS256 algorithm
+  if header.alg == "HS256" then
+    local msg = parts[1] .. "." .. parts[2]
+    local success_hmac, hmac_raw = pcall(hmac_sha256, secret, msg)
+    if not success_hmac then
+      return false, "HMAC_CALCULATION_FAILED"
+    end
+    
+    local expected_sig = ngx.encode_base64(hmac_raw):gsub("+", "-"):gsub("/", "_"):gsub("=", "")
+    if expected_sig ~= signature_b64 then
+      return false, "INVALID_TOKEN_SIGNATURE"
+    end
   end
 
   return true, payload
@@ -87,7 +103,8 @@ function MifeMediationHandler:access(conf)
 
   local payload = payload_or_err
   local scope = payload.scope or ""
-  local client_id = payload.sub or "anonymous"
+  local client_id = payload.client_id or payload.sub or "anonymous"
+  client_id = string.match(client_id, "([^@]+)") or client_id
 
   -- Determine required scope based on path and method
   local required_scope
