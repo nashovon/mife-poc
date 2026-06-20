@@ -42,9 +42,9 @@ sequenceDiagram
     ```
 
 #### 2. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access`
+*   **Phase**: [access](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L87)
 *   **Actions**:
-    1.  Extracts JWT from `Authorization`. Decodes header, payload, and signature.
+    1.  Extracts JWT from `Authorization`. Decodes header, payload, and signature via [verify_jwt](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L23).
     2.  Verifies token expiration (`exp`) and scope permissions (`orders:read`).
     3.  Extracts subject claim: `client_id = "external-client"`.
     4.  Calculates Southbound Token: `base64(hmac_sha256("mife-sb-secret-key", "external-client:current_minute"))`.
@@ -52,7 +52,7 @@ sequenceDiagram
     6.  Strips original `Authorization` header.
 
 #### 3. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `GET http://mock-backend:8080/sb/orders?pageStart=0&pageSize=20`
+*   **Method & URL**: `GET http://mock-backend:8080/sb/orders?pageStart=0&pageSize=20` (processed by [getOrders](file:///Users/shovon/Office/Projects/mife-poc/mock-backend/src/main/java/com/mife/mock/controller/MockOrderController.java#L40) in [MockOrderController.java](file:///Users/shovon/Office/Projects/mife-poc/mock-backend/src/main/java/com/mife/mock/controller/MockOrderController.java))
 *   **Headers**:
     ```http
     X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
@@ -69,7 +69,7 @@ sequenceDiagram
 
 #### 5. Northbound Response (Gateway to Client)
 *   **Status**: `200 OK`
-*   **Body**: JSON list of orders (with sensitive internal fields stripped for external profile).
+*   **Body**: JSON list of orders (with sensitive internal fields stripped for external profile via [body_filter](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L447)).
 <!-- slide -->
 ## Test 02: Header Alignment (Req 2)
 ### Scenario: Map/Add/Strip Headers
@@ -97,7 +97,7 @@ sequenceDiagram
     ```
 
 #### 2. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access`
+*   **Phase**: [access](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L87)
 *   **Actions**:
     1.  Reads `X-Correlation-ID` and preserves it (if missing, generates a unique correlation ID).
     2.  Maps `X-Request-ID` to `X-SB-Request-Id`.
@@ -107,7 +107,7 @@ sequenceDiagram
     6.  Strips `Cookie` to prevent downstream leakage.
 
 #### 3. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `GET http://mock-backend:8080/sb/orders?pageStart=0&pageSize=20`
+*   **Method & URL**: `GET http://mock-backend:8080/sb/orders?pageStart=0&pageSize=20` (processed by [getOrders](file:///Users/shovon/Office/Projects/mife-poc/mock-backend/src/main/java/com/mife/mock/controller/MockOrderController.java#L40))
 *   **Headers**:
     ```http
     X-Correlation-ID: test-correlation-9999
@@ -142,7 +142,7 @@ sequenceDiagram
 *   **Headers**: `Authorization: Bearer <JWT_TOKEN>`
 
 #### 2. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access`
+*   **Phase**: [access](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L87)
 *   **Actions**:
     1.  Parses query parameters: `orderId=ORD-002`.
     2.  **Path Rewrite**: Detects `orderId` parameter and rewrites the upstream URI to `/sb/orders/ORD-002`.
@@ -176,7 +176,7 @@ sequenceDiagram
 ```
 
 #### 1. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access`
+*   **Phase**: [access](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L87)
 *   **Actions**:
     1.  Decodes JWT and extracts client identity: `rate-limit-client`.
     2.  Checks the rate limit counter key `rate_limit:rate-limit-client:external:current_window` in the shared memory zone `ngx.shared.kong`.
@@ -211,12 +211,12 @@ sequenceDiagram
 ```
 
 #### 1. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access`
+*   **Phase**: [access](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L87)
 *   **Actions**:
     1.  Checks active connections counter `mife_concurrency:external` in `ngx.shared.kong`.
     2.  For requests 1-3: Increments the counter and routes requests upstream.
     3.  For request 4: Counter reaches the maximum threshold of `3`. Gateway rejects the request immediately with HTTP status `503`.
-*   **Phase**: `log`
+*   **Phase**: [log](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L531)
     1.  When upstream requests 1-3 finish, the plugin decrements the `mife_concurrency:external` counter.
 
 #### 2. Northbound Response (Gateway to Client for Request 4)
@@ -244,7 +244,7 @@ sequenceDiagram
 ```
 
 #### 1. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access`
+*   **Phase**: [access](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L87)
 *   **Actions**:
     1.  Checks queue size in `ngx.shared.kong`. If less than 5, encodes the request payload and headers into JSON.
     2.  Pushes the item onto the queue list in shared memory.
@@ -283,7 +283,7 @@ sequenceDiagram
 ```
 
 #### 1. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access`
+*   **Phase**: [access](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L87)
 *   **Actions**:
     1.  Verifies the presence and validity of the Bearer JWT token.
     2.  Retrieves scopes from `payload.scope`.
@@ -334,7 +334,7 @@ sequenceDiagram
     3.  Sets `ngx.ctx.soap_to_rest = true` flag.
 
 #### 3. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `GET http://mock-backend:8080/sb/orders/ORD-001`
+*   **Method & URL**: `GET http://mock-backend:8080/sb/orders/ORD-001` (handled by [getOrders](file:///Users/shovon/Office/Projects/mife-poc/mock-backend/src/main/java/com/mife/mock/controller/MockOrderController.java#L40))
 
 #### 4. Southbound Response (Backend to Gateway)
 *   **Body**: REST JSON representing order `ORD-001`.
@@ -342,8 +342,8 @@ sequenceDiagram
 #### 5. Kong Gateway Body Filter Phase
 *   **Actions**:
     1.  Detects `soap_to_rest` flag. Decodes JSON response.
-    2.  Builds XML SOAP envelope enclosing the order fields (`orderId`, `customerName`, `product`, `amount`, `status`, `createdAt`).
-    3.  Rewrites Content-Type header to `text/xml`.
+    2.  Builds XML SOAP envelope enclosing the order fields (`orderId`, `customerName`, `product`, `amount`, `status`, `createdAt`) inside [body_filter](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L447).
+    3.  Rewrites Content-Type header to `text/xml` inside [header_filter](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L426).
 
 #### 6. Northbound Response (Gateway to Client)
 *   **Body**:
@@ -391,7 +391,7 @@ sequenceDiagram
     5.  Sets `ngx.ctx.rest_to_soap = true` flag.
 
 #### 3. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `POST http://mock-backend:8080/sb/soap/payments`
+*   **Method & URL**: `POST http://mock-backend:8080/sb/soap/payments` (processed by [processPayment](file:///Users/shovon/Office/Projects/mife-poc/mock-backend/src/main/java/com/mife/mock/controller/MockSoapPaymentController.java#L25) in [MockSoapPaymentController.java](file:///Users/shovon/Office/Projects/mife-poc/mock-backend/src/main/java/com/mife/mock/controller/MockSoapPaymentController.java))
 *   **Body**: SOAP XML Envelope payload.
 
 #### 4. Southbound Response (Backend to Gateway)
@@ -400,9 +400,9 @@ sequenceDiagram
 #### 5. Kong Gateway Body Filter Phase
 *   **Actions**:
     1.  Detects `rest_to_soap` flag.
-    2.  Extracts `<pay:transactionId>`, `<pay:status>`, and `<pay:message>` values from the SOAP XML body via pattern matching.
+    2.  Extracts `<pay:transactionId>`, `<pay:status>`, and `<pay:message>` values from the SOAP XML body via pattern matching inside [body_filter](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L447).
     3.  Encodes these parameters into a clean JSON response payload.
-    4.  Sets Content-Type header to `application/json`.
+    4.  Sets Content-Type header to `application/json` inside [header_filter](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L426).
 
 #### 6. Northbound Response (Gateway to Client)
 *   **Body**:
@@ -429,13 +429,13 @@ sequenceDiagram
 ```
 
 #### 1. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `body_filter`
+*   **Phase**: [body_filter](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L447)
 *   **Actions**:
     1.  Detects that the request matches an external route (e.g. `/external/v1/orders`).
     2.  Decodes the response body JSON.
     3.  Traverses the response structure recursively and strips prohibited fields.
     4.  Re-encodes the clean structure back to JSON.
-*   **Phase**: `header_filter`
+*   **Phase**: [header_filter](file:///Users/shovon/Office/Projects/mife-poc/kong-resources/plugins/mife-mediation/handler.lua#L426)
     1.  Strips headers `X-SB-Internal-Trace` and `X-SB-Debug`.
 ```
 ````
