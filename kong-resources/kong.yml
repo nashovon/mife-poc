@@ -1,0 +1,106 @@
+_format_version: "3.0"
+
+services:
+  - name: auth-service
+    url: http://mock-backend:8080/auth/token
+    routes:
+      - name: auth-route
+        paths:
+          - /auth/token
+        strip_path: true
+
+  - name: orders-service
+    url: http://mock-backend:8080/sb/orders
+    routes:
+      - name: external-orders-route
+        paths:
+          - /external/v1/orders
+        strip_path: true
+        plugins:
+          - name: mife-mediation
+            config:
+              sb_secret_key: mife-sb-secret-key
+              is_internal: false
+      - name: internal-orders-route
+        paths:
+          - /internal/v1/orders
+        strip_path: true
+        plugins:
+          - name: mife-mediation
+            config:
+              sb_secret_key: mife-sb-secret-key
+              is_internal: true
+
+  - name: customers-service
+    url: http://mock-backend:8080/sb/customers
+    routes:
+      - name: external-customers-route
+        paths:
+          - /external/v1/customers
+        strip_path: true
+        plugins:
+          - name: mife-mediation
+            config:
+              sb_secret_key: mife-sb-secret-key
+              is_internal: false
+      - name: internal-customers-route
+        paths:
+          - /internal/v1/customers
+        strip_path: true
+        plugins:
+          - name: mife-mediation
+            config:
+              sb_secret_key: mife-sb-secret-key
+              is_internal: true
+
+  - name: bulk-orders-service
+    url: http://mock-backend:8080/sb/orders
+    routes:
+      - name: external-bulk-orders-route
+        paths:
+          - /external/v1/bulk-orders
+        strip_path: true
+        plugins:
+          - name: mife-mediation
+            config:
+              sb_secret_key: mife-sb-secret-key
+              is_internal: false
+
+  - name: soap-orders-service
+    url: http://mock-backend:8080/sb/orders
+    routes:
+      - name: external-soap-orders-route
+        paths:
+          - /external/v1/soap/orders
+        strip_path: true
+        plugins:
+          - name: mife-mediation
+            config:
+              sb_secret_key: mife-sb-secret-key
+              is_internal: false
+
+  - name: payments-service
+    url: http://mock-backend:8080/sb/soap/payments
+    routes:
+      - name: external-payments-route
+        paths:
+          - /external/v1/payments
+        strip_path: true
+        plugins:
+          - name: mife-mediation
+            config:
+              sb_secret_key: mife-sb-secret-key
+              is_internal: false
+
+  - name: internal-queue-service
+    url: http://mock-backend:8080/sb/orders
+    routes:
+      - name: internal-queue-route
+        paths:
+          - /internal/v1/queue
+        strip_path: true
+        plugins:
+          - name: mife-mediation
+            config:
+              sb_secret_key: mife-sb-secret-key
+              is_internal: true

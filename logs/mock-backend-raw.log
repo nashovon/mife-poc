@@ -1,0 +1,57 @@
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-06-20T02:25:33.924+06:00  INFO 40848 --- [mife-mock-backend] [           main] com.mife.mock.MockBackendApplication     : Starting MockBackendApplication v1.0.0 using Java 17.0.13 with PID 40848 (/Users/shovon/Office/Projects/mife-poc/mock-backend/target/mock-backend-1.0.0.jar started by shovon in /Users/shovon/Office/Projects/mife-poc/scripts-wso2)
+2026-06-20T02:25:33.926+06:00 DEBUG 40848 --- [mife-mock-backend] [           main] com.mife.mock.MockBackendApplication     : Running with Spring Boot v3.3.0, Spring v6.1.8
+2026-06-20T02:25:33.926+06:00  INFO 40848 --- [mife-mock-backend] [           main] com.mife.mock.MockBackendApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-06-20T02:25:34.497+06:00  WARN 40848 --- [mife-mock-backend] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.ws.config.annotation.DelegatingWsConfiguration' of type [org.springframework.ws.config.annotation.DelegatingWsConfiguration$$SpringCGLIB$$0] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [annotationActionEndpointMapping] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-06-20T02:25:34.515+06:00  INFO 40848 --- [mife-mock-backend] [           main] .w.s.a.s.AnnotationActionEndpointMapping : Supporting [WS-Addressing August 2004, WS-Addressing 1.0]
+2026-06-20T02:25:34.633+06:00  INFO 40848 --- [mife-mock-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-06-20T02:25:34.645+06:00  INFO 40848 --- [mife-mock-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-20T02:25:34.645+06:00  INFO 40848 --- [mife-mock-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-06-20T02:25:34.665+06:00  INFO 40848 --- [mife-mock-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-20T02:25:34.665+06:00  INFO 40848 --- [mife-mock-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 691 ms
+2026-06-20T02:25:35.055+06:00  INFO 40848 --- [mife-mock-backend] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-06-20T02:25:35.097+06:00  INFO 40848 --- [mife-mock-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-06-20T02:25:35.109+06:00  INFO 40848 --- [mife-mock-backend] [           main] com.mife.mock.MockBackendApplication     : Started MockBackendApplication in 1.522 seconds (process running for 1.77)
+2026-06-20T02:25:35.427+06:00  INFO 40848 --- [mife-mock-backend] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-20T02:25:35.427+06:00  INFO 40848 --- [mife-mock-backend] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-20T02:25:35.428+06:00  INFO 40848 --- [mife-mock-backend] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /actuator/health
+╠══════════════════════════════════════════════════════════════
+║   (No X-SB-* headers found)
+╚══════════════════════════════════════════════════════════════
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:25:37.755531Z
+║   X-Correlation-ID: b6d9ed7b-a89a-4e52-b0f2-86cf002b289c
+║   X-SB-Request-Id: b6d9ed7b-a89a-4e52-b0f2-86cf002b289c
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:25:37.755531Z
+  x-correlation-id: b6d9ed7b-a89a-4e52-b0f2-86cf002b289c
+  x-sb-request-id: b6d9ed7b-a89a-4e52-b0f2-86cf002b289c
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================

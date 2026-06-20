@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="soap-to-rest-transform-seq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <!-- Extract orderId from SOAP Body -->
+    <property expression="//*[local-name()='orderId']/text()" name="uri.var.orderId" scope="default" type="STRING"/>
+    <log level="custom">
+        <property expression="get-property('uri.var.orderId')" name="ExtractedOrderId"/>
+    </log>
+    <!-- We will perform GET call to REST backend. Prepare request format change. -->
+    <property name="HTTP_METHOD" scope="axis2" type="STRING" value="GET"/>
+    <property name="NO_ENTITY_BODY" scope="axis2" type="STRING" value="true"/>
+    <!-- Set path suffix for endpoint -->
+    <property expression="fn:concat('/', get-property('uri.var.orderId'))" name="uri.var.path.suffix" scope="default" type="STRING"/>
+</sequence>

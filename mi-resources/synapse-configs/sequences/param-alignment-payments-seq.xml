@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="param-alignment-payments-seq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <class name="com.mife.mediator.ParameterAlignmentMediator">
+        <property name="apiName" value="payments"/>
+    </class>
+</sequence>

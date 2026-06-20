@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # ──────────────────────────────────────────────
+  # WSO2 API Manager – API management layer
+  #   Auth, rate limiting, internal/external APIs
+  # ──────────────────────────────────────────────
+  apim:
+    build:
+      context: ./apim-resources
+      dockerfile: Dockerfile
+    container_name: mife-apim
+    ports:
+      - "8280:8280"   # HTTP  gateway
+      - "8243:8243"   # HTTPS gateway
+      - "9443:9443"   # Publisher / DevPortal / Admin
+    environment:
+      - JAVA_OPTS=-Xms512m -Xmx1024m
+    volumes:
+      - apim-data:/home/wso2carbon/wso2am-4.3.0/repository/database
+    healthcheck:
+      test: ["CMD", "curl", "-k", "-f", "https://localhost:9443/carbon/admin/login.jsp"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    networks:
+      - mife-network
+
+  # ──────────────────────────────────────────────
+  # WSO2 Micro Integrator – mediation layer
+  #   Token / header / param alignment,
+  #   SOAP↔REST, queuing, SB protection
+  # ──────────────────────────────────────────────
+  mi:
+    build:
+      context: .
+      dockerfile: mi-resources/Dockerfile
+    container_name: mife-mi
+    ports:
+      - "8290:8290"   # HTTP  services
+      - "8253:8253"   # HTTPS services
+      - "9164:9164"   # Management API
+    environment:
+      - JAVA_OPTS=-Xms256m -Xmx512m
+    depends_on:
+      mock-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9164/management/apis"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks:
+      - mife-network
+
+  # ──────────────────────────────────────────────
+  # Mock Southbound Backend – Spring Boot
+  #   Simulates REST + SOAP backend systems
+  # ──────────────────────────────────────────────
+  mock-backend:
+    build:
+      context: ./mock-backend
+      dockerfile: Dockerfile
+    container_name: mife-mock-backend
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - mife-network
+
+volumes:
+  apim-data:
+
+networks:
+  mife-network:
+    driver: bridge

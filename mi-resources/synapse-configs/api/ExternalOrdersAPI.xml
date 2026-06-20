@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/services/external/orders" name="ExternalOrdersAPI" xmlns="http://ws.apache.org/ns/synapse">
+    <resource methods="GET" uri-template="/">
+        <inSequence>
+            <property name="API_NAME" value="external-orders" scope="default"/>
+            <sequence key="token-alignment-seq"/>
+            <sequence key="header-alignment-external-seq"/>
+            <sequence key="param-alignment-orders-seq"/>
+            <!-- SB Concurrency Protection (reject mode) -->
+            <class name="com.mife.mediator.SbProtectionMediator">
+                <property name="maxConcurrent" value="3"/>
+                <property name="mode" value="reject"/>
+                <property name="apiName" value="external-orders"/>
+            </class>
+            <!-- Call mock REST endpoint -->
+            <call>
+                <endpoint key="MockOrdersEP"/>
+            </call>
+            <sequence key="response-filter-external-seq"/>
+            <sequence key="sb-protection-release-seq"/>
+            <respond/>
+        </inSequence>
+        <outSequence/>
+        <faultSequence>
+            <sequence key="error-handler-seq"/>
+        </faultSequence>
+    </resource>
+    <resource methods="GET" uri-template="/{orderId}">
+        <inSequence>
+            <property name="API_NAME" value="external-orders" scope="default"/>
+            <property name="uri.var.path.suffix" expression="fn:concat('/', get-property('uri.var.orderId'))" scope="default"/>
+            <sequence key="token-alignment-seq"/>
+            <sequence key="header-alignment-external-seq"/>
+            <sequence key="param-alignment-orders-seq"/>
+            <class name="com.mife.mediator.SbProtectionMediator">
+                <property name="maxConcurrent" value="3"/>
+                <property name="mode" value="reject"/>
+                <property name="apiName" value="external-orders"/>
+            </class>
+            <call>
+                <endpoint key="MockOrdersEP"/>
+            </call>
+            <sequence key="response-filter-external-seq"/>
+            <sequence key="sb-protection-release-seq"/>
+            <respond/>
+        </inSequence>
+        <outSequence/>
+        <faultSequence>
+            <sequence key="error-handler-seq"/>
+        </faultSequence>
+    </resource>
+    <resource methods="POST" uri-template="/">
+        <inSequence>
+            <property name="API_NAME" value="external-orders" scope="default"/>
+            <sequence key="token-alignment-seq"/>
+            <sequence key="header-alignment-external-seq"/>
+            <sequence key="param-alignment-orders-seq"/>
+            <class name="com.mife.mediator.SbProtectionMediator">
+                <property name="maxConcurrent" value="3"/>
+                <property name="mode" value="reject"/>
+                <property name="apiName" value="external-orders"/>
+            </class>
+            <call>
+                <endpoint key="MockOrdersEP"/>
+            </call>
+            <sequence key="response-filter-external-seq"/>
+            <sequence key="sb-protection-release-seq"/>
+            <respond/>
+        </inSequence>
+        <outSequence/>
+        <faultSequence>
+            <sequence key="error-handler-seq"/>
+        </faultSequence>
+    </resource>
+</api>

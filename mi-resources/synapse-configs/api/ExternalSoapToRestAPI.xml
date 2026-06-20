@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/services/external/soap/orders" name="ExternalSoapToRestAPI" xmlns="http://ws.apache.org/ns/synapse">
+    <resource methods="POST" uri-template="/">
+        <inSequence>
+            <property name="API_NAME" value="soap-to-rest" scope="default"/>
+            <sequence key="token-alignment-seq"/>
+            <sequence key="header-alignment-external-seq"/>
+            <!-- Extract SOAP body values and prepare REST GET call -->
+            <sequence key="soap-to-rest-transform-seq"/>
+            
+            <call>
+                <endpoint key="MockOrdersEP"/>
+            </call>
+            
+            <!-- Convert REST JSON response to SOAP XML envelope -->
+            <sequence key="rest-response-to-soap-seq"/>
+            <respond/>
+        </inSequence>
+        <outSequence/>
+        <faultSequence>
+            <sequence key="error-handler-seq"/>
+        </faultSequence>
+    </resource>
+</api>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="response-filter-external-seq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <class name="com.mife.mediator.ResponseFilterMediator">
+        <property name="profile" value="external"/>
+    </class>
+</sequence>

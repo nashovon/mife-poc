@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="rest-response-to-soap-seq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <log level="custom">
+        <property name="INFO" value="Converting REST response to SOAP XML"/>
+    </log>
+    <!-- Use PayloadFactory to build the SOAP XML response -->
+    <payloadFactory media-type="xml">
+        <format>
+            <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ord="http://mife.com/orders">
+                <soapenv:Header/>
+                <soapenv:Body>
+                    <ord:GetOrderResponse>
+                        <ord:orderId>$1</ord:orderId>
+                        <ord:customerName>$2</ord:customerName>
+                        <ord:product>$3</ord:product>
+                        <ord:amount>$4</ord:amount>
+                        <ord:status>$5</ord:status>
+                        <ord:createdAt>$6</ord:createdAt>
+                    </ord:GetOrderResponse>
+                </soapenv:Body>
+            </soapenv:Envelope>
+        </format>
+        <args>
+            <arg evaluator="json" expression="$.orderId"/>
+            <arg evaluator="json" expression="$.customerName"/>
+            <arg evaluator="json" expression="$.product"/>
+            <arg evaluator="json" expression="$.amount"/>
+            <arg evaluator="json" expression="$.status"/>
+            <arg evaluator="json" expression="$.createdAt"/>
+        </args>
+    </payloadFactory>
+    <property name="messageType" scope="axis2" type="STRING" value="text/xml"/>
+</sequence>

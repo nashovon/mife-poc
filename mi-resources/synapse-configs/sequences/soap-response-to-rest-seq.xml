@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="soap-response-to-rest-seq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <log level="custom">
+        <property name="INFO" value="Converting SOAP response XML to REST JSON"/>
+    </log>
+    <!-- Use PayloadFactory to build JSON response -->
+    <payloadFactory media-type="json">
+        <format>
+            {
+                "transactionId": "$1",
+                "status": "$2",
+                "message": "$3"
+            }
+        </format>
+        <args>
+            <arg evaluator="xml" expression="//*[local-name()='transactionId']/text()"/>
+            <arg evaluator="xml" expression="//*[local-name()='status']/text()"/>
+            <arg evaluator="xml" expression="//*[local-name()='message']/text()"/>
+        </args>
+    </payloadFactory>
+    <property name="messageType" scope="axis2" type="STRING" value="application/json"/>
+</sequence>

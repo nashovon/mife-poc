@@ -1,0 +1,75 @@
+# ──────────────────────────────────────────────────────────────
+# WSO2 APIM 4.3.0 – deployment.toml (POC configuration)
+# Minimal overrides for the community open-source edition
+# ──────────────────────────────────────────────────────────────
+
+[server]
+hostname = "apim"
+offset = 0
+
+[super_admin]
+username = "admin"
+password = "admin"
+
+# ── Built-in H2 database (sufficient for POC) ──────────────
+[database.apim_db]
+type = "h2"
+url = "jdbc:h2:./repository/database/WSO2AM_DB;AUTO_SERVER=TRUE;DB_CLOSE_ON_EXIT=FALSE"
+username = "wso2carbon"
+password = "wso2carbon"
+
+[database.shared_db]
+type = "h2"
+url = "jdbc:h2:./repository/database/WSO2SHARED_DB;AUTO_SERVER=TRUE;DB_CLOSE_ON_EXIT=FALSE"
+username = "wso2carbon"
+password = "wso2carbon"
+
+# ── Key Manager (self-contained) ────────────────────────────
+[apim.key_manager]
+type = "default"
+service_url = "https://apim:9443/services/"
+
+# ── JWT token configuration ─────────────────────────────────
+[apim.jwt]
+enable = true
+encoding = "base64"
+header = "X-JWT-Assertion"
+
+[apim.jwt.claim_dialect]
+enable = true
+
+# ── Gateway environment ─────────────────────────────────────
+[[apim.gateway.environment]]
+name = "Default"
+type = "hybrid"
+display_in_api_console = true
+description = "POC Gateway Environment"
+service_url = "https://apim:9443/services/"
+
+[apim.gateway.environment.http]
+hostname = "apim"
+port = 8280
+
+[apim.gateway.environment.https]
+hostname = "apim"
+port = 8243
+
+# ── CORS (allow test clients) ──────────────────────────────
+[apim.cors]
+allow_origins = "*"
+allow_methods = ["GET","PUT","POST","DELETE","PATCH","OPTIONS"]
+allow_headers = ["authorization","Access-Control-Allow-Origin","Content-Type","SOAPAction"]
+allow_credentials = false
+
+# ── Throttling ──────────────────────────────────────────────
+[apim.throttling]
+enable_data_publishing = false
+enable_policy_deploy = true
+enable_unlimited_tier = false
+
+# ── Transport – listen on all interfaces ────────────────────
+[transport.http]
+listener.port = 8280
+
+[transport.https]
+listener.port = 8243

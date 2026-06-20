@@ -1,0 +1,1374 @@
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/customers/CUST-001?detailLevel=FULL
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:05.859534Z
+║   X-Correlation-ID: 66e6caa5-2079-4034-9685-ec0daa7aa22b
+║   X-SB-Request-Id: 66e6caa5-2079-4034-9685-ec0daa7aa22b
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/customers/CUST-001 - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:05.859534Z
+  x-correlation-id: 66e6caa5-2079-4034-9685-ec0daa7aa22b
+  x-sb-request-id: 66e6caa5-2079-4034-9685-ec0daa7aa22b
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+=====================================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.421640Z
+║   X-Correlation-ID: 732579ac-748c-4bfa-be1a-c49b633ae96c
+║   X-SB-Request-Id: 732579ac-748c-4bfa-be1a-c49b633ae96c
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.421640Z
+  x-correlation-id: 732579ac-748c-4bfa-be1a-c49b633ae96c
+  x-sb-request-id: 732579ac-748c-4bfa-be1a-c49b633ae96c
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.435126Z
+║   X-Correlation-ID: 1e77a0bb-340d-4636-a25c-ba17ab826f68
+║   X-SB-Request-Id: 1e77a0bb-340d-4636-a25c-ba17ab826f68
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.435126Z
+  x-correlation-id: 1e77a0bb-340d-4636-a25c-ba17ab826f68
+  x-sb-request-id: 1e77a0bb-340d-4636-a25c-ba17ab826f68
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.449413Z
+║   X-Correlation-ID: 69f6febe-2069-4f49-8f11-811052128bd0
+║   X-SB-Request-Id: 69f6febe-2069-4f49-8f11-811052128bd0
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.449413Z
+  x-correlation-id: 69f6febe-2069-4f49-8f11-811052128bd0
+  x-sb-request-id: 69f6febe-2069-4f49-8f11-811052128bd0
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.460958Z
+║   X-Correlation-ID: e1b501b2-c7f9-403d-a8df-382a0b0c6387
+║   X-SB-Request-Id: e1b501b2-c7f9-403d-a8df-382a0b0c6387
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.460958Z
+  x-correlation-id: e1b501b2-c7f9-403d-a8df-382a0b0c6387
+  x-sb-request-id: e1b501b2-c7f9-403d-a8df-382a0b0c6387
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.475358Z
+║   X-Correlation-ID: b142c61c-1adc-49a5-a486-1e393e238f98
+║   X-SB-Request-Id: b142c61c-1adc-49a5-a486-1e393e238f98
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.475358Z
+  x-correlation-id: b142c61c-1adc-49a5-a486-1e393e238f98
+  x-sb-request-id: b142c61c-1adc-49a5-a486-1e393e238f98
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.485961Z
+║   X-Correlation-ID: 61ba94b4-9962-4165-9956-fbbd10e198e8
+║   X-SB-Request-Id: 61ba94b4-9962-4165-9956-fbbd10e198e8
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.485961Z
+  x-correlation-id: 61ba94b4-9962-4165-9956-fbbd10e198e8
+  x-sb-request-id: 61ba94b4-9962-4165-9956-fbbd10e198e8
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.496478Z
+║   X-Correlation-ID: 63ae956a-8a7d-48e5-bba6-183c660ff29b
+║   X-SB-Request-Id: 63ae956a-8a7d-48e5-bba6-183c660ff29b
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.496478Z
+  x-correlation-id: 63ae956a-8a7d-48e5-bba6-183c660ff29b
+  x-sb-request-id: 63ae956a-8a7d-48e5-bba6-183c660ff29b
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.510244Z
+║   X-Correlation-ID: aaa9437f-cff5-4e8b-bc52-974acd5f2f8b
+║   X-SB-Request-Id: aaa9437f-cff5-4e8b-bc52-974acd5f2f8b
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.510244Z
+  x-correlation-id: aaa9437f-cff5-4e8b-bc52-974acd5f2f8b
+  x-sb-request-id: aaa9437f-cff5-4e8b-bc52-974acd5f2f8b
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.520938Z
+║   X-Correlation-ID: 75a11b94-a0c8-4a5d-a556-945c6e993bfb
+║   X-SB-Request-Id: 75a11b94-a0c8-4a5d-a556-945c6e993bfb
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.520938Z
+  x-correlation-id: 75a11b94-a0c8-4a5d-a556-945c6e993bfb
+  x-sb-request-id: 75a11b94-a0c8-4a5d-a556-945c6e993bfb
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.530954Z
+║   X-Correlation-ID: b742d346-f0a9-4514-b1cf-49716472a70a
+║   X-SB-Request-Id: b742d346-f0a9-4514-b1cf-49716472a70a
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.530954Z
+  x-correlation-id: b742d346-f0a9-4514-b1cf-49716472a70a
+  x-sb-request-id: b742d346-f0a9-4514-b1cf-49716472a70a
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.554511Z
+║   X-Correlation-ID: d5d1f840-8109-4ddf-9f28-93a2adbab942
+║   X-SB-Request-Id: d5d1f840-8109-4ddf-9f28-93a2adbab942
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.554511Z
+  x-correlation-id: d5d1f840-8109-4ddf-9f28-93a2adbab942
+  x-sb-request-id: d5d1f840-8109-4ddf-9f28-93a2adbab942
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.564208Z
+║   X-Correlation-ID: f01e0556-5d84-4203-a3ea-4cae8a105202
+║   X-SB-Request-Id: f01e0556-5d84-4203-a3ea-4cae8a105202
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.564208Z
+  x-correlation-id: f01e0556-5d84-4203-a3ea-4cae8a105202
+  x-sb-request-id: f01e0556-5d84-4203-a3ea-4cae8a105202
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.574317Z
+║   X-Correlation-ID: b3d1358f-6e99-45bd-ab07-f16f07b508fe
+║   X-SB-Request-Id: b3d1358f-6e99-45bd-ab07-f16f07b508fe
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.574317Z
+  x-correlation-id: b3d1358f-6e99-45bd-ab07-f16f07b508fe
+  x-sb-request-id: b3d1358f-6e99-45bd-ab07-f16f07b508fe
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.583468Z
+║   X-Correlation-ID: dfd3fe7c-650a-4153-9eeb-617942f2bdc0
+║   X-SB-Request-Id: dfd3fe7c-650a-4153-9eeb-617942f2bdc0
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.583468Z
+  x-correlation-id: dfd3fe7c-650a-4153-9eeb-617942f2bdc0
+  x-sb-request-id: dfd3fe7c-650a-4153-9eeb-617942f2bdc0
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.593167Z
+║   X-Correlation-ID: 212d55d5-9189-4837-b501-83e8912a93e5
+║   X-SB-Request-Id: 212d55d5-9189-4837-b501-83e8912a93e5
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.593167Z
+  x-correlation-id: 212d55d5-9189-4837-b501-83e8912a93e5
+  x-sb-request-id: 212d55d5-9189-4837-b501-83e8912a93e5
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.602774Z
+║   X-Correlation-ID: a61b05ce-948b-41a4-a569-b4ddb350a044
+║   X-SB-Request-Id: a61b05ce-948b-41a4-a569-b4ddb350a044
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.602774Z
+  x-correlation-id: a61b05ce-948b-41a4-a569-b4ddb350a044
+  x-sb-request-id: a61b05ce-948b-41a4-a569-b4ddb350a044
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.611458Z
+║   X-Correlation-ID: bb0ac242-3113-4598-967e-568d5bae8e10
+║   X-SB-Request-Id: bb0ac242-3113-4598-967e-568d5bae8e10
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.611458Z
+  x-correlation-id: bb0ac242-3113-4598-967e-568d5bae8e10
+  x-sb-request-id: bb0ac242-3113-4598-967e-568d5bae8e10
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.620645Z
+║   X-Correlation-ID: 4828e6a9-0813-4ee8-8a4a-322e88ab877f
+║   X-SB-Request-Id: 4828e6a9-0813-4ee8-8a4a-322e88ab877f
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.620645Z
+  x-correlation-id: 4828e6a9-0813-4ee8-8a4a-322e88ab877f
+  x-sb-request-id: 4828e6a9-0813-4ee8-8a4a-322e88ab877f
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.629272Z
+║   X-Correlation-ID: 9f3bdf15-485c-45c8-877f-b2735861fa22
+║   X-SB-Request-Id: 9f3bdf15-485c-45c8-877f-b2735861fa22
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.629272Z
+  x-correlation-id: 9f3bdf15-485c-45c8-877f-b2735861fa22
+  x-sb-request-id: 9f3bdf15-485c-45c8-877f-b2735861fa22
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.638297Z
+║   X-Correlation-ID: 970b95d8-265c-4141-9487-40b051a64cd4
+║   X-SB-Request-Id: 970b95d8-265c-4141-9487-40b051a64cd4
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.638297Z
+  x-correlation-id: 970b95d8-265c-4141-9487-40b051a64cd4
+  x-sb-request-id: 970b95d8-265c-4141-9487-40b051a64cd4
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.647213Z
+║   X-Correlation-ID: 6f683967-6c1a-4b44-aafc-3ab5b511ab07
+║   X-SB-Request-Id: 6f683967-6c1a-4b44-aafc-3ab5b511ab07
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.647213Z
+  x-correlation-id: 6f683967-6c1a-4b44-aafc-3ab5b511ab07
+  x-sb-request-id: 6f683967-6c1a-4b44-aafc-3ab5b511ab07
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.657236Z
+║   X-Correlation-ID: 5c253e20-00e3-41a9-88f3-e9e19d38eb31
+║   X-SB-Request-Id: 5c253e20-00e3-41a9-88f3-e9e19d38eb31
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.657236Z
+  x-correlation-id: 5c253e20-00e3-41a9-88f3-e9e19d38eb31
+  x-sb-request-id: 5c253e20-00e3-41a9-88f3-e9e19d38eb31
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.666735Z
+║   X-Correlation-ID: 319f962d-0d58-4090-90b0-bea463607698
+║   X-SB-Request-Id: 319f962d-0d58-4090-90b0-bea463607698
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.666735Z
+  x-correlation-id: 319f962d-0d58-4090-90b0-bea463607698
+  x-sb-request-id: 319f962d-0d58-4090-90b0-bea463607698
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.675214Z
+║   X-Correlation-ID: 327be29e-6119-4805-8eef-29b9dd698245
+║   X-SB-Request-Id: 327be29e-6119-4805-8eef-29b9dd698245
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.675214Z
+  x-correlation-id: 327be29e-6119-4805-8eef-29b9dd698245
+  x-sb-request-id: 327be29e-6119-4805-8eef-29b9dd698245
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.684545Z
+║   X-Correlation-ID: 78fdedf1-9dd0-4490-ba83-d628431d2c8f
+║   X-SB-Request-Id: 78fdedf1-9dd0-4490-ba83-d628431d2c8f
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.684545Z
+  x-correlation-id: 78fdedf1-9dd0-4490-ba83-d628431d2c8f
+  x-sb-request-id: 78fdedf1-9dd0-4490-ba83-d628431d2c8f
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.811806Z
+║   X-Correlation-ID: 3cfbed0d-a1ce-4ada-ab85-87001eb551a3
+║   X-SB-Request-Id: 3cfbed0d-a1ce-4ada-ab85-87001eb551a3
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.811806Z
+  x-correlation-id: 3cfbed0d-a1ce-4ada-ab85-87001eb551a3
+  x-sb-request-id: 3cfbed0d-a1ce-4ada-ab85-87001eb551a3
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.818696Z
+║   X-Correlation-ID: 0ba1de4e-ce44-45d0-aca2-08c52f939d08
+║   X-SB-Request-Id: 0ba1de4e-ce44-45d0-aca2-08c52f939d08
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.818710Z
+║   X-Correlation-ID: b2b6afd4-570d-4745-a4f7-b0ddd495604b
+║   X-SB-Request-Id: b2b6afd4-570d-4745-a4f7-b0ddd495604b
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.818998Z
+║   X-Correlation-ID: a73f74c3-accc-4ac3-a8f2-f8dd7e1c17a3
+║   X-SB-Request-Id: a73f74c3-accc-4ac3-a8f2-f8dd7e1c17a3
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.818696Z
+  x-correlation-id: 0ba1de4e-ce44-45d0-aca2-08c52f939d08
+  x-sb-request-id: 0ba1de4e-ce44-45d0-aca2-08c52f939d08
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.818710Z
+  x-correlation-id: b2b6afd4-570d-4745-a4f7-b0ddd495604b
+  x-sb-request-id: b2b6afd4-570d-4745-a4f7-b0ddd495604b
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.818998Z
+  x-correlation-id: a73f74c3-accc-4ac3-a8f2-f8dd7e1c17a3
+  x-sb-request-id: a73f74c3-accc-4ac3-a8f2-f8dd7e1c17a3
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.924979Z
+║   X-Correlation-ID: f8656bcf-65df-42d2-aa5f-58fb892cc700
+║   X-SB-Request-Id: f8656bcf-65df-42d2-aa5f-58fb892cc700
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.924979Z
+  x-correlation-id: f8656bcf-65df-42d2-aa5f-58fb892cc700
+  x-sb-request-id: f8656bcf-65df-42d2-aa5f-58fb892cc700
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] POST /sb/orders
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:06.977736Z
+║   X-Correlation-ID: 97d1f7c1-f6fc-461d-9abc-61577cb31ee7
+║   X-SB-Request-Id: 97d1f7c1-f6fc-461d-9abc-61577cb31ee7
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== POST /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:06.977736Z
+  x-correlation-id: 97d1f7c1-f6fc-461d-9abc-61577cb31ee7
+  x-sb-request-id: 97d1f7c1-f6fc-461d-9abc-61577cb31ee7
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+  transfer-encoding: chunked
+=================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders/ORD-001
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Source-System: MIFE-SOAP-GATEWAY
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders/ORD-001 - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-source-system: MIFE-SOAP-GATEWAY
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+=================================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] POST /sb/soap/payments
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Source-System: MIFE-REST-GATEWAY
+╚══════════════════════════════════════════════════════════════
+=== POST /sb/soap/payments - Headers ===
+  accept: text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-source-system: MIFE-REST-GATEWAY
+  content-type: text/xml
+  soapaction: "ProcessPayment"
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+  content-length: 415
+========================================
+SOAP Request Body:
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pay="http://mife.com/payments">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <pay:ProcessPayment>
+      <pay:orderId>ORD-001</pay:orderId>
+      <pay:amount>99.99</pay:amount>
+      <pay:currency>USD</pay:currency>
+      <pay:description>Payment for order</pay:description>
+    </pay:ProcessPayment>
+  </soapenv:Body>
+</soapenv:Envelope>
+========================================
+Payment processed: txnId=TXN-8a08ea2d-959a-4a33-a591-09a41f4d253a, orderId=ORD-001, amount=99.99 USD
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.104922Z
+║   X-Correlation-ID: 6cdd90bd-d325-41d4-81f8-3efd761f3461
+║   X-SB-Request-Id: 6cdd90bd-d325-41d4-81f8-3efd761f3461
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.104922Z
+  x-correlation-id: 6cdd90bd-d325-41d4-81f8-3efd761f3461
+  x-sb-request-id: 6cdd90bd-d325-41d4-81f8-3efd761f3461
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-aW50ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.130196Z
+║   X-Correlation-ID: 5c3bdd9b-681d-4e8c-a7d1-7eaf1af80d7a
+║   X-SB-Request-Id: 5c3bdd9b-681d-4e8c-a7d1-7eaf1af80d7a
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-aW50ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.130196Z
+  x-correlation-id: 5c3bdd9b-681d-4e8c-a7d1-7eaf1af80d7a
+  x-sb-request-id: 5c3bdd9b-681d-4e8c-a7d1-7eaf1af80d7a
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.171765Z
+║   X-Correlation-ID: 34af3298-293c-48a4-9ac8-0a7f6e791b99
+║   X-SB-Request-Id: 34af3298-293c-48a4-9ac8-0a7f6e791b99
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.171765Z
+  x-correlation-id: 34af3298-293c-48a4-9ac8-0a7f6e791b99
+  x-sb-request-id: 34af3298-293c-48a4-9ac8-0a7f6e791b99
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.181842Z
+║   X-Correlation-ID: fdac8e9f-8545-4d60-ba52-2d84137f2e30
+║   X-SB-Request-Id: fdac8e9f-8545-4d60-ba52-2d84137f2e30
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.181842Z
+  x-correlation-id: fdac8e9f-8545-4d60-ba52-2d84137f2e30
+  x-sb-request-id: fdac8e9f-8545-4d60-ba52-2d84137f2e30
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.195341Z
+║   X-Correlation-ID: 3b2fc2d9-2f5e-427d-a2c2-909ce3fc05c8
+║   X-SB-Request-Id: 3b2fc2d9-2f5e-427d-a2c2-909ce3fc05c8
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.195341Z
+  x-correlation-id: 3b2fc2d9-2f5e-427d-a2c2-909ce3fc05c8
+  x-sb-request-id: 3b2fc2d9-2f5e-427d-a2c2-909ce3fc05c8
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.205138Z
+║   X-Correlation-ID: 17dfd786-1b4e-4b30-981e-2ce31a657299
+║   X-SB-Request-Id: 17dfd786-1b4e-4b30-981e-2ce31a657299
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.205138Z
+  x-correlation-id: 17dfd786-1b4e-4b30-981e-2ce31a657299
+  x-sb-request-id: 17dfd786-1b4e-4b30-981e-2ce31a657299
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.214879Z
+║   X-Correlation-ID: 0521d9ca-05b5-4ff5-a080-7c5605d93da1
+║   X-SB-Request-Id: 0521d9ca-05b5-4ff5-a080-7c5605d93da1
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.214879Z
+  x-correlation-id: 0521d9ca-05b5-4ff5-a080-7c5605d93da1
+  x-sb-request-id: 0521d9ca-05b5-4ff5-a080-7c5605d93da1
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.227923Z
+║   X-Correlation-ID: 1c782e4c-7ad6-4ef0-a35a-06a0e14e4bd6
+║   X-SB-Request-Id: 1c782e4c-7ad6-4ef0-a35a-06a0e14e4bd6
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.227923Z
+  x-correlation-id: 1c782e4c-7ad6-4ef0-a35a-06a0e14e4bd6
+  x-sb-request-id: 1c782e4c-7ad6-4ef0-a35a-06a0e14e4bd6
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.238357Z
+║   X-Correlation-ID: bae2962e-106b-4198-a890-bcf8bd00753e
+║   X-SB-Request-Id: bae2962e-106b-4198-a890-bcf8bd00753e
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.238357Z
+  x-correlation-id: bae2962e-106b-4198-a890-bcf8bd00753e
+  x-sb-request-id: bae2962e-106b-4198-a890-bcf8bd00753e
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.248130Z
+║   X-Correlation-ID: a84eb975-fc6c-4a0a-ab85-fa6e4ba49ad3
+║   X-SB-Request-Id: a84eb975-fc6c-4a0a-ab85-fa6e4ba49ad3
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.248130Z
+  x-correlation-id: a84eb975-fc6c-4a0a-ab85-fa6e4ba49ad3
+  x-sb-request-id: a84eb975-fc6c-4a0a-ab85-fa6e4ba49ad3
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.261555Z
+║   X-Correlation-ID: c1156be2-52bf-44c4-8d7c-f58cb238ecda
+║   X-SB-Request-Id: c1156be2-52bf-44c4-8d7c-f58cb238ecda
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.261555Z
+  x-correlation-id: c1156be2-52bf-44c4-8d7c-f58cb238ecda
+  x-sb-request-id: c1156be2-52bf-44c4-8d7c-f58cb238ecda
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.272277Z
+║   X-Correlation-ID: aea06227-8e0f-4414-9fe6-bf1c1f868270
+║   X-SB-Request-Id: aea06227-8e0f-4414-9fe6-bf1c1f868270
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.272277Z
+  x-correlation-id: aea06227-8e0f-4414-9fe6-bf1c1f868270
+  x-sb-request-id: aea06227-8e0f-4414-9fe6-bf1c1f868270
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] GET /sb/orders?pageStart=0&pageSize=20
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+║   X-SB-Client-Id: rate-limit-internal-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:07.282940Z
+║   X-Correlation-ID: 90684910-2b4e-4bf8-8b59-75685e285c77
+║   X-SB-Request-Id: 90684910-2b4e-4bf8-8b59-75685e285c77
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: true
+╚══════════════════════════════════════════════════════════════
+=== GET /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-cmF0ZS1saW1pdC1pbnRlcm5hbC1jbGllbnQ6bWlmZS1zYi1zZWNyZXQta2V5
+  x-sb-client-id: rate-limit-internal-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:07.282940Z
+  x-correlation-id: 90684910-2b4e-4bf8-8b59-75685e285c77
+  x-sb-request-id: 90684910-2b4e-4bf8-8b59-75685e285c77
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: true
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] POST /sb/orders
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:09.005672Z
+║   X-Correlation-ID: 020e0f97-fe05-40e4-ad0f-3d6b1f0b3d08
+║   X-SB-Request-Id: 020e0f97-fe05-40e4-ad0f-3d6b1f0b3d08
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== POST /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:09.005672Z
+  x-correlation-id: 020e0f97-fe05-40e4-ad0f-3d6b1f0b3d08
+  x-sb-request-id: 020e0f97-fe05-40e4-ad0f-3d6b1f0b3d08
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+  transfer-encoding: chunked
+=================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] POST /sb/orders
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:11.022590Z
+║   X-Correlation-ID: c6e49a56-ece7-4a75-a312-5f47fcba3e1b
+║   X-SB-Request-Id: c6e49a56-ece7-4a75-a312-5f47fcba3e1b
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== POST /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:11.022590Z
+  x-correlation-id: c6e49a56-ece7-4a75-a312-5f47fcba3e1b
+  x-sb-request-id: c6e49a56-ece7-4a75-a312-5f47fcba3e1b
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+  transfer-encoding: chunked
+=================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] POST /sb/orders
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:13.040333Z
+║   X-Correlation-ID: d4776677-5257-4f60-96fa-7f9bb73a53ce
+║   X-SB-Request-Id: d4776677-5257-4f60-96fa-7f9bb73a53ce
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== POST /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:13.040333Z
+  x-correlation-id: d4776677-5257-4f60-96fa-7f9bb73a53ce
+  x-sb-request-id: d4776677-5257-4f60-96fa-7f9bb73a53ce
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+  transfer-encoding: chunked
+=================================
+╔══════════════════════════════════════════════════════════════
+║ [SB Header Filter] POST /sb/orders
+╠══════════════════════════════════════════════════════════════
+║   X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+║   X-SB-Client-Id: external-client
+║   X-SB-Source-System: MIFE-GATEWAY
+║   X-SB-Timestamp: 2026-06-19T20:28:15.056358Z
+║   X-Correlation-ID: 5e4e37bb-d12e-42bb-badc-cac2cf227723
+║   X-SB-Request-Id: 5e4e37bb-d12e-42bb-badc-cac2cf227723
+║   X-SB-Gateway: MIFE-Spring-Gateway
+║   X-SB-Internal: false
+╚══════════════════════════════════════════════════════════════
+=== POST /sb/orders - Headers ===
+  accept: application/json
+  x-sb-auth-token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
+  x-sb-client-id: external-client
+  x-sb-source-system: MIFE-GATEWAY
+  x-sb-timestamp: 2026-06-19T20:28:15.056358Z
+  x-correlation-id: 5e4e37bb-d12e-42bb-badc-cac2cf227723
+  x-sb-request-id: 5e4e37bb-d12e-42bb-badc-cac2cf227723
+  x-sb-gateway: MIFE-Spring-Gateway
+  x-sb-internal: false
+  content-type: application/json
+  user-agent: Java/17.0.13
+  host: localhost:8080
+  connection: keep-alive
+  transfer-encoding: chunked
+=================================

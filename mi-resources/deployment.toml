@@ -1,0 +1,15 @@
+[server]
+hostname = "mi"
+offset = 0
+
+[mediation]
+synapse.global_timeout_interval = 120000
+
+[[transport.http]]
+listener.port = 8290
+
+[[transport.https]]
+listener.port = 8253
+
+[management_api]
+port = 9164

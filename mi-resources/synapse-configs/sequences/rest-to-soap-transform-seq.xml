@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="rest-to-soap-transform-seq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <log level="custom">
+        <property name="INFO" value="Converting REST request to SOAP XML payload"/>
+    </log>
+    <!-- Use PayloadFactory to build SOAP envelope -->
+    <payloadFactory media-type="xml">
+        <format>
+            <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pay="http://mife.com/payments">
+                <soapenv:Header/>
+                <soapenv:Body>
+                    <pay:ProcessPayment>
+                        <pay:orderId>$1</pay:orderId>
+                        <pay:amount>$2</pay:amount>
+                        <pay:currency>$3</pay:currency>
+                        <pay:description>$4</pay:description>
+                    </pay:ProcessPayment>
+                </soapenv:Body>
+            </soapenv:Envelope>
+        </format>
+        <args>
+            <arg evaluator="json" expression="$.orderId"/>
+            <arg evaluator="json" expression="$.amount"/>
+            <arg evaluator="json" expression="$.currency"/>
+            <arg evaluator="json" expression="$.description"/>
+        </args>
+    </payloadFactory>
+    <property name="messageType" scope="axis2" type="STRING" value="text/xml"/>
+    <header name="SOAPAction" scope="transport" value="ProcessPayment"/>
+</sequence>

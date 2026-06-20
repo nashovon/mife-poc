@@ -1,0 +1,13 @@
+<endpoint name="MockCustomersEP" xmlns="http://ws.apache.org/ns/synapse">
+    <http uri-template="http://mock-backend:8080/sb/customers{+uri.var.path.suffix}">
+        <timeout>
+            <duration>30000</duration>
+            <responseAction>fault</responseAction>
+        </timeout>
+        <suspendOnFailure>
+            <initialDuration>1000</initialDuration>
+            <progressionFactor>2</progressionFactor>
+            <maximumDuration>60000</maximumDuration>
+        </suspendOnFailure>
+    </http>
+</endpoint>

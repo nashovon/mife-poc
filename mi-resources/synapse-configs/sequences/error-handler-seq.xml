@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="error-handler-seq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <log level="custom">
+        <property name="ERROR" value="An error occurred in mediation flow"/>
+        <property expression="get-property('ERROR_CODE')" name="Code"/>
+        <property expression="get-property('ERROR_MESSAGE')" name="Message"/>
+        <property expression="get-property('ERROR_DETAIL')" name="Detail"/>
+    </log>
+    <property name="HTTP_SC" scope="axis2" value="500"/>
+    <payloadFactory media-type="json">
+        <format>{"error":"INTERNAL_ERROR","message":"$1","detail":"$2"}</format>
+        <args>
+            <arg evaluator="xml" expression="get-property('ERROR_MESSAGE')"/>
+            <arg evaluator="xml" expression="get-property('ERROR_DETAIL')"/>
+        </args>
+    </payloadFactory>
+    <property name="messageType" scope="axis2" type="STRING" value="application/json"/>
+    <respond/>
+</sequence>

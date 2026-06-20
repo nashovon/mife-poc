@@ -1,0 +1,19 @@
+server:
+  port: 8280
+
+spring:
+  application:
+    name: mife-gateway
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  file:
+    name: ../logs/mife-gateway.log
+  level:
+    root: INFO
+    com.mife.gateway: DEBUG

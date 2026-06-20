@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/services/internal/orders" name="InternalOrdersAPI" xmlns="http://ws.apache.org/ns/synapse">
+    <resource methods="GET" uri-template="/">
+        <inSequence>
+            <property name="API_NAME" value="internal-orders" scope="default"/>
+            <sequence key="token-alignment-seq"/>
+            <sequence key="header-alignment-internal-seq"/>
+            <sequence key="param-alignment-orders-seq"/>
+            <!-- Higher SB Concurrency Protection limit for internal users -->
+            <class name="com.mife.mediator.SbProtectionMediator">
+                <property name="maxConcurrent" value="50"/>
+                <property name="mode" value="reject"/>
+                <property name="apiName" value="internal-orders"/>
+            </class>
+            <call>
+                <endpoint key="MockOrdersEP"/>
+            </call>
+            <!-- Pass through, no sensitive field filtering -->
+            <sequence key="response-filter-internal-seq"/>
+            <sequence key="sb-protection-release-seq"/>
+            <respond/>
+        </inSequence>
+        <outSequence/>
+        <faultSequence>
+            <sequence key="error-handler-seq"/>
+        </faultSequence>
+    </resource>
+    <resource methods="GET" uri-template="/{orderId}">
+        <inSequence>
+            <property name="API_NAME" value="internal-orders" scope="default"/>
+            <property name="uri.var.path.suffix" expression="fn:concat('/', get-property('uri.var.orderId'))" scope="default"/>
+            <sequence key="token-alignment-seq"/>
+            <sequence key="header-alignment-internal-seq"/>
+            <sequence key="param-alignment-orders-seq"/>
+            <class name="com.mife.mediator.SbProtectionMediator">
+                <property name="maxConcurrent" value="50"/>
+                <property name="mode" value="reject"/>
+                <property name="apiName" value="internal-orders"/>
+            </class>
+            <call>
+                <endpoint key="MockOrdersEP"/>
+            </call>
+            <sequence key="response-filter-internal-seq"/>
+            <sequence key="sb-protection-release-seq"/>
+            <respond/>
+        </inSequence>
+        <outSequence/>
+        <faultSequence>
+            <sequence key="error-handler-seq"/>
+        </faultSequence>
+    </resource>
+</api>

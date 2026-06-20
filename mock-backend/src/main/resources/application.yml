@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mife-mock-backend
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  file:
+    name: ../logs/mock-backend.log
+  level:
+    root: INFO
+    com.mife.mock: DEBUG
+

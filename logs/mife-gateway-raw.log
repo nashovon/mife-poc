@@ -1,0 +1,33 @@
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-06-20T02:27:49.722+06:00  INFO 41368 --- [mife-gateway] [           main] c.mife.gateway.MifeGatewayApplication    : Starting MifeGatewayApplication using Java 17.0.13 with PID 41368 (/Users/shovon/Office/Projects/mife-poc/mife-gateway/target/mife-gateway-1.0.0.jar started by shovon in /Users/shovon/Office/Projects/mife-poc/scripts-wso2)
+2026-06-20T02:27:49.728+06:00 DEBUG 41368 --- [mife-gateway] [           main] c.mife.gateway.MifeGatewayApplication    : Running with Spring Boot v3.3.0, Spring v6.1.8
+2026-06-20T02:27:49.729+06:00  INFO 41368 --- [mife-gateway] [           main] c.mife.gateway.MifeGatewayApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-06-20T02:27:50.443+06:00  INFO 41368 --- [mife-gateway] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8280 (http)
+2026-06-20T02:27:50.452+06:00  INFO 41368 --- [mife-gateway] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-20T02:27:50.453+06:00  INFO 41368 --- [mife-gateway] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-06-20T02:27:50.471+06:00  INFO 41368 --- [mife-gateway] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-20T02:27:50.471+06:00  INFO 41368 --- [mife-gateway] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 696 ms
+2026-06-20T02:27:50.891+06:00  INFO 41368 --- [mife-gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-06-20T02:27:50.930+06:00  INFO 41368 --- [mife-gateway] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8280 (http) with context path '/'
+2026-06-20T02:27:50.943+06:00  INFO 41368 --- [mife-gateway] [           main] c.mife.gateway.MifeGatewayApplication    : Started MifeGatewayApplication in 1.563 seconds (process running for 1.82)
+2026-06-20T02:27:51.274+06:00  INFO 41368 --- [mife-gateway] [nio-8280-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-20T02:27:51.274+06:00  INFO 41368 --- [mife-gateway] [nio-8280-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-20T02:27:51.275+06:00  INFO 41368 --- [mife-gateway] [nio-8280-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Processing queued request: Q-1281c31e -> /sb/orders
+Queued request Q-1281c31e processed. Southbound HTTP: 201 CREATED
+Processing queued request: Q-1a263a9a -> /sb/orders
+Queued request Q-1a263a9a processed. Southbound HTTP: 201 CREATED
+Processing queued request: Q-589101ac -> /sb/orders
+Queued request Q-589101ac processed. Southbound HTTP: 201 CREATED
+Processing queued request: Q-32bf3085 -> /sb/orders
+Queued request Q-32bf3085 processed. Southbound HTTP: 201 CREATED
+Processing queued request: Q-5a9b91b7 -> /sb/orders
+Queued request Q-5a9b91b7 processed. Southbound HTTP: 201 CREATED

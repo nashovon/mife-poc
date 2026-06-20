@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # ──────────────────────────────────────────────
+  # Kong API Gateway — DB-less Mode
+  #   Auth, rate limiting, header/token/parameter alignments, SOAP↔REST
+  # ──────────────────────────────────────────────
+  kong:
+    image: kong:3.6
+    container_name: mife-kong
+    ports:
+      - "8280:8280"   # NB Proxy Port
+      - "8001:8001"   # Kong Admin API
+    environment:
+      - KONG_DATABASE=off
+      - KONG_DECLARATIVE_CONFIG=/usr/local/kong/declarative/kong.yml
+      - KONG_PLUGINS=bundled,mife-mediation
+      - KONG_LUA_PACKAGE_PATH=/usr/local/share/lua/5.1/?.lua;
+      - KONG_PROXY_LISTEN=0.0.0.0:8280
+    volumes:
+      - ./kong-resources/kong.yml:/usr/local/kong/declarative/kong.yml:ro
+      - ./kong-resources/plugins/mife-mediation:/usr/local/share/lua/5.1/kong/plugins/mife-mediation:ro
+    depends_on:
+      mock-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - mife-network
+
+  # ──────────────────────────────────────────────
+  # Mock Southbound Backend — Spring Boot
+  #   Simulates REST + SOAP backend systems
+  # ──────────────────────────────────────────────
+  mock-backend:
+    build:
+      context: ./mock-backend
+      dockerfile: Dockerfile
+    container_name: mife-mock-backend
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - mife-network
+
+networks:
+  mife-network:
+    driver: bridge
