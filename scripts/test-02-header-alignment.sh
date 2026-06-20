@@ -55,7 +55,6 @@ echo ""
 
 # TEST 2.1: Send Request with Correlation Tracking headers
 echo -e "${YELLOW}TEST 2.1: Send custom correlation and tracking headers, verify SB receives them mapped${NC}"
-> "$SCRIPT_DIR/../logs/mock-backend.log"
 
 CORR_ID="test-correlation-12345"
 REQ_ID="test-request-67890"
@@ -72,7 +71,7 @@ HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
 assert_status "$HTTP_STATUS" "200" "Forwarded successfully"
 
 sleep 0.5
-BACKEND_LOGS=$(tail -n 30 "$SCRIPT_DIR/../logs/mock-backend.log")
+BACKEND_LOGS=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
 
 # Check header mapping
 if echo "$BACKEND_LOGS" | grep -qi "X-Correlation-ID: $CORR_ID"; then
@@ -116,7 +115,6 @@ fi
 # TEST 2.2: Send request without Correlation ID, verify one is generated
 echo ""
 echo -e "${YELLOW}TEST 2.2: Send request without correlation ID, verify automatic generation${NC}"
-> "$SCRIPT_DIR/../logs/mock-backend.log"
 
 RESPONSE_GEN=$(curl -s -w "\n%{http_code}" \
   -H "Authorization: Bearer $EXTERNAL_TOKEN" \
@@ -126,7 +124,7 @@ HTTP_STATUS_GEN=$(echo "$RESPONSE_GEN" | tail -n1)
 assert_status "$HTTP_STATUS_GEN" "200" "Request succeeded"
 
 sleep 0.5
-BACKEND_LOGS_GEN=$(tail -n 30 "$SCRIPT_DIR/../logs/mock-backend.log")
+BACKEND_LOGS_GEN=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
 
 if echo "$BACKEND_LOGS_GEN" | grep -qi "X-Correlation-ID: "; then
   GEN_ID=$(echo "$BACKEND_LOGS_GEN" | grep -i "X-Correlation-ID:" | awk '{print $2}' | tr -d '\r')

@@ -134,11 +134,7 @@ echo ""
 echo -e "${YELLOW}TEST 8.3: Check docker logs for REST call to backend${NC}"
 
 # Capture recent backend logs (last 50 lines)
-if [ -f "$SCRIPT_DIR/../logs/mock-backend-raw.log" ]; then
-  BACKEND_LOGS=$(tail -n 50 "$SCRIPT_DIR/../logs/mock-backend-raw.log")
-else
-  BACKEND_LOGS=$(docker logs mife-mock-backend --tail 50 2>&1 || echo "ERROR_FETCHING_LOGS")
-fi
+BACKEND_LOGS=$(docker logs mife-mock-backend --tail 50 2>&1 || echo "ERROR_FETCHING_LOGS")
 
 if [ -z "$BACKEND_LOGS" ] || echo "$BACKEND_LOGS" | grep -q "ERROR_FETCHING_LOGS"; then
   fail_test "Backend logs accessible" "Could not fetch backend logs. Check logs/mock-backend.log or docker logs."

@@ -53,9 +53,6 @@ echo -e "${BLUE}║  TEST 01: Token Alignment (Req 1)                    ║${NC
 echo -e "${BLUE}╚══════════════════════════════════════════════════════╝${NC}"
 echo ""
 
-# Clear mock backend log for testing
-> "$SCRIPT_DIR/../logs/mock-backend.log"
-
 # TEST 1.1: Valid token alignment
 echo -e "${YELLOW}TEST 1.1: Send valid NB token, check SB token generation${NC}"
 RESPONSE=$(curl -s -w "\n%{http_code}" -H "Authorization: Bearer $EXTERNAL_TOKEN" "$GATEWAY/external/v1/orders")
@@ -64,7 +61,7 @@ assert_status "$HTTP_STATUS" "200" "Valid NB token returns 200"
 
 # Check mock backend logs for token alignment headers
 sleep 0.5
-BACKEND_LOGS=$(tail -n 30 "$SCRIPT_DIR/../logs/mock-backend.log" 2>/dev/null || echo "")
+BACKEND_LOGS=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
 
 if echo "$BACKEND_LOGS" | grep -q "X-SB-Auth-Token"; then
   pass_test "SB received X-SB-Auth-Token header"

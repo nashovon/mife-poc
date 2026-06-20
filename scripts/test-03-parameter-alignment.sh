@@ -66,7 +66,6 @@ echo ""
 
 # TEST 3.1: Query parameter rewrite to Path (orderId query param)
 echo -e "${YELLOW}TEST 3.1: Send query parameter orderId, verify path rewrite to /orders/{id}${NC}"
-> "$SCRIPT_DIR/../logs/mock-backend.log"
 
 RESPONSE_PATH=$(curl -s -w "\n%{http_code}" \
   -H "Authorization: Bearer $EXTERNAL_TOKEN" \
@@ -80,7 +79,7 @@ assert_contains "$RESPONSE_BODY_PATH" "ORD-002" "Response contains ORD-002 detai
 
 # Verify mock backend logs to confirm path parameter mapping
 sleep 0.5
-BACKEND_LOGS=$(tail -n 30 "$SCRIPT_DIR/../logs/mock-backend.log")
+BACKEND_LOGS=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
 
 if echo "$BACKEND_LOGS" | grep -q "GET /sb/orders/ORD-002"; then
   pass_test "Mock backend received request on rewritten path: /sb/orders/ORD-002"
@@ -91,7 +90,6 @@ fi
 # TEST 3.2: Query parameter value transformation (status mapping)
 echo ""
 echo -e "${YELLOW}TEST 3.2: Send query parameter status=active, verify mapping to status=ACTIVE${NC}"
-> "$SCRIPT_DIR/../logs/mock-backend.log"
 
 RESPONSE_VAL=$(curl -s -w "\n%{http_code}" \
   -H "Authorization: Bearer $EXTERNAL_TOKEN" \
@@ -101,7 +99,7 @@ HTTP_STATUS_VAL=$(echo "$RESPONSE_VAL" | tail -n1)
 assert_status "$HTTP_STATUS_VAL" "200" "Status filter request returns 200"
 
 sleep 0.5
-BACKEND_LOGS_VAL=$(tail -n 30 "$SCRIPT_DIR/../logs/mock-backend.log")
+BACKEND_LOGS_VAL=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
 
 if echo "$BACKEND_LOGS_VAL" | grep -q "status=ACTIVE"; then
   pass_test "Status 'active' mapped to SB value 'ACTIVE'"
@@ -121,7 +119,6 @@ fi
 # TEST 3.4: Parameter mapping for customers: include_details=true -> detailLevel=FULL
 echo ""
 echo -e "${YELLOW}TEST 3.4: Call customers with include_details=true, verify mapping to detailLevel=FULL${NC}"
-> "$SCRIPT_DIR/../logs/mock-backend.log"
 
 RESPONSE_CUST=$(curl -s -w "\n%{http_code}" \
   -H "Authorization: Bearer $EXTERNAL_TOKEN" \
@@ -131,7 +128,7 @@ HTTP_STATUS_CUST=$(echo "$RESPONSE_CUST" | tail -n1)
 assert_status "$HTTP_STATUS_CUST" "200" "Customers API returns 200"
 
 sleep 0.5
-BACKEND_LOGS_CUST=$(tail -n 30 "$SCRIPT_DIR/../logs/mock-backend.log")
+BACKEND_LOGS_CUST=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
 
 if echo "$BACKEND_LOGS_CUST" | grep -q "detailLevel=FULL"; then
   pass_test "include_details=true query parameter mapped to detailLevel=FULL"

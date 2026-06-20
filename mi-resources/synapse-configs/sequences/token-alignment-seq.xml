@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<sequence name="token-alignment-seq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
-    <class name="com.mife.mediator.TokenAlignmentMediator">
-        <property name="sbSecretKey" value="mife-sb-secret-key"/>
-    </class>
-</sequence>

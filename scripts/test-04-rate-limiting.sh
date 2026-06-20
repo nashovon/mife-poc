@@ -59,7 +59,7 @@ echo -e "${YELLOW}TEST 4.1: Send rapid requests exceeding limit (10 req/min), ve
 HTTP_STATUS="200"
 for i in {1..11}; do
   RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
-    -H "Authorization: Bearer $EXTERNAL_TOKEN" \
+    -H "Authorization: Bearer $RATE_LIMIT_TOKEN" \
     "$GATEWAY/external/v1/orders")
   HTTP_STATUS="$RESPONSE"
   echo "  Request $i: HTTP $HTTP_STATUS"
@@ -77,7 +77,7 @@ echo -e "${YELLOW}TEST 4.2: Verify higher rate limit (100 req/min) for internal 
 SUCCESS_COUNT=0
 for i in {1..15}; do
   RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
-    -H "Authorization: Bearer $INTERNAL_TOKEN" \
+    -H "Authorization: Bearer $RATE_LIMIT_INTERNAL_TOKEN" \
     "$GATEWAY/internal/v1/orders")
   if [ "$RESPONSE" = "200" ]; then
     SUCCESS_COUNT=$((SUCCESS_COUNT + 1))

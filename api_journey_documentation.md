@@ -1,42 +1,42 @@
-# API Call Journeys: Kong vs. WSO2 Micro Integrator
+# API Call Journeys: Hybrid API Gateway (WSO2 APIM + Kong)
 ## End-to-End Execution Flow for All 10 Integration Tests
 
-This document traces the complete request-response journey of every API call made in the integration tests. It compares the behavior of the **Kong Gateway** (running Lua mediation plugins in Docker) and the **WSO2 Simulated Gateway** (running Java Class Mediators in local JVM mode) across all 10 test suites.
+This document traces the complete request-response journey of every API call made in the integration tests under the **Hybrid Architecture (WSO2 APIM + Kong)**.
 
 ---
 
 ## Technical Legend & Common Mechanics
 
 ### Gateway Ports
-- **Kong Gateway (Docker Mode)**: Port `8280`
-- **WSO2 Gateway (Local JVM Mode)**: Port `8280` (simulated via Spring Boot `mife-gateway`)
-- **Mock Southbound Backend**: Port `8080` (in Docker or host JVM depending on active mode)
+- **Northbound API Gateway (Kong)**: Port `8280`
+- **WSO2 APIM (Control Plane / Key Manager)**: Port `9443` (Publisher/DevPortal/OAuth2 Token endpoint)
+- **Mock Southbound Backend**: Port `8080` (accessible inside Docker as `http://mock-backend:8080`)
 
 ### Aligned Token Secret Key
-Both gateways use the secret key `mife-sb-secret-key` to generate the deterministic HMAC-SHA256 southbound authorization token.
+The Kong Gateway uses the secret key `mife-sb-secret-key` to generate the deterministic HMAC-SHA256 southbound authorization token (`X-SB-Auth-Token`).
 
 ---
 
 ```carousel
 ## Test 01: Token Alignment (Req 1)
 ### Scenario: Valid Bearer JWT Token
-Client sends a request with a valid Bearer JWT. The gateway must validate it, strip it, and generate a deterministic `X-SB-Auth-Token` and `X-SB-Client-Id` header for the Southbound (SB) call.
+Client sends a request with a valid Bearer JWT issued by WSO2 APIM. Kong must validate the JWT, extract the client identity, strip the client's token, and generate a deterministic `X-SB-Auth-Token` and `X-SB-Client-Id` header for the Southbound (SB) call.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    Client->>Gateway: GET /external/v1/orders (Auth: Bearer JWT)
-    Note over Gateway: Token Alignment:<br/>1. Decode & Verify JWT<br/>2. Extract sub claim ('external-client')<br/>3. Generate SB-Auth-Token
-    Gateway->>Backend: GET /sb/orders (X-SB-Auth-Token, X-SB-Client-Id)
-    Backend-->>Gateway: HTTP 200 (JSON Orders)
-    Gateway-->>Client: HTTP 200 (JSON Orders)
+    Client->>Kong Gateway: GET /external/v1/orders (Auth: Bearer JWT)
+    Note over Kong Gateway: Token Alignment:<br/>1. Decode & Verify JWT<br/>2. Extract sub claim ('external-client')<br/>3. Generate SB-Auth-Token (HMAC)
+    Kong Gateway->>Mock Backend: GET /sb/orders (X-SB-Auth-Token, X-SB-Client-Id)
+    Mock Backend-->>Kong Gateway: HTTP 200 (JSON Orders)
+    Kong Gateway-->>Client: HTTP 200 (JSON Orders)
 ```
 
 #### 1. Northbound Request (Client to Gateway)
 *   **Method & URL**: `GET http://localhost:8280/external/v1/orders`
 *   **Headers**:
     ```http
-    Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJleHRlcm5hbC1jbGllbnQiLCJzY29wZSI6Im9yZGVyczpyZWFkIG9yZGVyczp3cml0ZSBjdXN0b21lcnM6cmVhZCBwYXltZW50czp3cml0ZSIsImV4cCI6MTc4MTkwNDQ3MX0.QxgD10LDaurMXsGwsQz4p_i95rOhWT9SjJbOhLXbAnE
+    Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIs... [WSO2 Signed Token]
     Host: localhost:8280
     Accept: */*
     ```
@@ -45,41 +45,29 @@ sequenceDiagram
 *   **Phase**: `access`
 *   **Actions**:
     1.  Extracts JWT from `Authorization`. Decodes header, payload, and signature.
-    2.  Verifies signature using the 32-byte HMAC secret.
-    3.  Checks expiration (`exp`) and scope permissions (`orders:read`).
-    4.  Extracts subject claim: `client_id = "external-client"`.
-    5.  Calculates Southbound Token: `base64(hmac_sha256("mife-sb-secret-key", "external-client:current_minute"))`.
-    6.  Adds transport headers `X-SB-Auth-Token` and `X-SB-Client-Id`.
-    7.  Strips original `Authorization` header.
+    2.  Verifies token expiration (`exp`) and scope permissions (`orders:read`).
+    3.  Extracts subject claim: `client_id = "external-client"`.
+    4.  Calculates Southbound Token: `base64(hmac_sha256("mife-sb-secret-key", "external-client:current_minute"))`.
+    5.  Adds transport headers `X-SB-Auth-Token` and `X-SB-Client-Id`.
+    6.  Strips original `Authorization` header.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `GatewayPolicyFilter` & `TokenAlignmentMediator`
-*   **Actions**:
-    1.  `GatewayPolicyFilter` intercepts the request and verifies JWT presence and signature.
-    2.  Extracts claim `sub: external-client` and passes request to execution.
-    3.  `TokenAlignmentMediator` calculates the deterministic HMAC token:
-        `sbToken = "SB-TOKEN-" + Base64(sub + ":" + "mife-sb-secret-key")`.
-    4.  Sets `X-SB-Auth-Token` and `X-SB-Client-Id` on the Message Context transport headers.
-    5.  Explicitly removes the `Authorization` header.
-
-#### 4. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `GET http://localhost:8080/sb/orders?pageStart=0&pageSize=20`
+#### 3. Southbound Request (Gateway to Backend)
+*   **Method & URL**: `GET http://mock-backend:8080/sb/orders?pageStart=0&pageSize=20`
 *   **Headers**:
     ```http
     X-SB-Auth-Token: SB-TOKEN-ZXh0ZXJuYWwtY2xpZW50Om1pZmUtc2Itc2VjcmV0LWtleQ==
     X-SB-Client-Id: external-client
-    X-SB-Source-System: MIFE-GATEWAY
-    X-SB-Gateway: MIFE-Spring-Gateway (or MIFE-Kong-Gateway)
-    X-SB-Timestamp: 2026-06-20T02:26:14.288Z
-    X-Correlation-ID: c9d8540c-294c-47bc-ba92-d396782ff77a
-    Content-Type: application/json
+    X-SB-Source-System: MIFE-KONG-GATEWAY
+    X-SB-Gateway: MIFE-Kong-Gateway
+    X-SB-Timestamp: 2026-06-20T10:48:49Z
+    X-Correlation-ID: CORR-715699
     ```
 
-#### 5. Southbound Response (Backend to Gateway)
+#### 4. Southbound Response (Backend to Gateway)
 *   **Status**: `200 OK`
 *   **Body**: JSON list of orders including sensitive internal fields (e.g. `internalNotes`, `costPrice`).
 
-#### 6. Northbound Response (Gateway to Client)
+#### 5. Northbound Response (Gateway to Client)
 *   **Status**: `200 OK`
 *   **Body**: JSON list of orders (with sensitive internal fields stripped for external profile).
 <!-- slide -->
@@ -90,18 +78,18 @@ Gateway must map request-level tracking headers (`X-Request-ID` $\to$ `X-SB-Requ
 ```mermaid
 sequenceDiagram
     autonumber
-    Client->>Gateway: GET /external/v1/orders (X-Request-ID, Cookie)
-    Note over Gateway: Header Alignment:<br/>1. Generate X-Correlation-ID if missing<br/>2. Map X-Request-ID to X-SB-Request-Id<br/>3. Strip Cookie
-    Gateway->>Backend: GET /sb/orders (X-SB-*, X-Correlation-ID)
-    Backend-->>Gateway: HTTP 200 (JSON Orders)
-    Gateway-->>Client: HTTP 200 (JSON Orders)
+    Client->>Kong Gateway: GET /external/v1/orders (X-Request-ID, Cookie)
+    Note over Kong Gateway: Header Alignment:<br/>1. Generate X-Correlation-ID if missing<br/>2. Map X-Request-ID to X-SB-Request-Id<br/>3. Strip Cookie
+    Kong Gateway->>Mock Backend: GET /sb/orders (X-SB-*, X-Correlation-ID)
+    Mock Backend-->>Kong Gateway: HTTP 200 (JSON Orders)
+    Kong Gateway-->>Client: HTTP 200 (JSON Orders)
 ```
 
 #### 1. Northbound Request (Client to Gateway)
 *   **Method & URL**: `GET http://localhost:8280/external/v1/orders`
 *   **Headers**:
     ```http
-    Authorization: Bearer <EXTERNAL_TOKEN>
+    Authorization: Bearer <JWT_TOKEN>
     X-Request-ID: test-request-12345
     X-Client-Name: MyClientApp
     X-Correlation-ID: test-correlation-9999
@@ -111,85 +99,62 @@ sequenceDiagram
 #### 2. Kong Gateway Processing (Lua Plugin)
 *   **Phase**: `access`
 *   **Actions**:
-    1.  Reads `X-Correlation-ID`. Since it is present, it is preserved. If missing, it generates a new UUID.
-    2.  Reads `X-Request-ID` and maps it to the outgoing header `X-SB-Request-Id`.
-    3.  Reads `X-Client-Name` and maps it to `X-SB-Source-System`.
-    4.  Generates `X-SB-Timestamp` containing the ISO-8601 current timestamp.
+    1.  Reads `X-Correlation-ID` and preserves it (if missing, generates a unique correlation ID).
+    2.  Maps `X-Request-ID` to `X-SB-Request-Id`.
+    3.  Maps `X-Client-Name` to `X-SB-Source-System`.
+    4.  Generates `X-SB-Timestamp` containing the current ISO-8601 timestamp.
     5.  Injects `X-SB-Gateway = "MIFE-Kong-Gateway"`.
-    6.  Deletes the `Cookie` header from the request headers table before proxying.
+    6.  Strips `Cookie` to prevent downstream leakage.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `HeaderAlignmentMediator` (inside `mife-gateway` sequence)
-*   **Actions**:
-    1.  Preserves `X-Correlation-ID` from the HTTP transport header map.
-    2.  Reads `x-request-id` and sets `X-SB-Request-Id` to its value.
-    3.  Reads `x-client-name` and sets `X-SB-Source-System` to its value.
-    4.  Appends current system time formatted in ISO-8601 to `X-SB-Timestamp`.
-    5.  Sets `X-SB-Gateway = "MIFE-Spring-Gateway"`.
-    6.  Removes `Cookie` from the request transport header map.
-
-#### 4. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `GET http://localhost:8080/sb/orders?pageStart=0&pageSize=20`
+#### 3. Southbound Request (Gateway to Backend)
+*   **Method & URL**: `GET http://mock-backend:8080/sb/orders?pageStart=0&pageSize=20`
 *   **Headers**:
     ```http
     X-Correlation-ID: test-correlation-9999
     X-SB-Request-Id: test-request-12345
     X-SB-Source-System: MyClientApp
-    X-SB-Timestamp: 2026-06-20T02:26:14.500Z
-    X-SB-Gateway: MIFE-Spring-Gateway (or MIFE-Kong-Gateway)
+    X-SB-Timestamp: 2026-06-20T10:48:49Z
+    X-SB-Gateway: MIFE-Kong-Gateway
     X-SB-Auth-Token: <SB_TOKEN>
     (Cookie header is ABSENT)
     ```
 
-#### 5. Southbound Response & Northbound Response
+#### 4. Southbound Response & Northbound Response
 *   **Status**: `200 OK`
-*   **Verification**: Backend logs verify that only aligned headers are received, and `Cookie` is absent.
+*   **Verification**: Mock Backend logs confirm that only aligned headers are received, and `Cookie` is absent.
 <!-- slide -->
 ## Test 03: Parameter Alignment (Req 3)
 ### Scenario: Query Mappings & Paging Defaults
-Client calls endpoints with query parameters. The gateway must map parameter names (e.g. `limit` $\to$ `pageSize`), translate values (e.g. status `active` $\to$ `ACTIVE_STATUS`), apply default values if missing (`limit` defaulting to `20`), and rewrite parameters to path variables.
+Client calls endpoints with query parameters. The gateway must map parameter names (e.g. `limit` $\to$ `pageSize`), translate values (e.g. status `active` $\to$ `ACTIVE`), apply default values if missing (`limit` defaulting to `20`), and rewrite parameters to path variables.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    Client->>Gateway: GET /external/v1/orders?orderId=ORD-001&status=active
-    Note over Gateway: Parameter Alignment:<br/>1. Path rewrite: query orderId -> /sb/orders/ORD-001<br/>2. Value map: active -> ACTIVE
-    Gateway->>Backend: GET /sb/orders/ORD-001 (Path rewritten)
-    Backend-->>Gateway: HTTP 200 (JSON Single Order)
-    Gateway-->>Client: HTTP 200 (JSON Single Order)
+    Client->>Kong Gateway: GET /external/v1/orders?orderId=ORD-001&status=active
+    Note over Kong Gateway: Parameter Alignment:<br/>1. Path rewrite: query orderId -> /sb/orders/ORD-001<br/>2. Value map: active -> ACTIVE
+    Kong Gateway->>Mock Backend: GET /sb/orders/ORD-001 (Path rewritten)
+    Mock Backend-->>Kong Gateway: HTTP 200 (JSON Single Order)
+    Kong Gateway-->>Client: HTTP 200 (JSON Single Order)
 ```
 
 #### 1. Northbound Request (Client to Gateway)
-*   **Method & URL**: `GET http://localhost:8280/external/v1/orders?orderId=ORD-001&status=active`
-*   **Headers**: `Authorization: Bearer <EXTERNAL_TOKEN>`
+*   **Method & URL**: `GET http://localhost:8280/external/v1/orders?orderId=ORD-002`
+*   **Headers**: `Authorization: Bearer <JWT_TOKEN>`
 
 #### 2. Kong Gateway Processing (Lua Plugin)
 *   **Phase**: `access`
 *   **Actions**:
-    1.  Parses the query parameters: `orderId` and `status`.
-    2.  **Path Rewrite**: Since `orderId` is present, it rewrites the upstream path to `/sb/orders/ORD-001`.
-    3.  **Value Translation**: Translates `status=active` to `status=ACTIVE`.
-    4.  **Paging Defaults**: Applies `pageSize = 20` and `pageStart = 0` as defaults if `limit` and `offset` query parameters are omitted.
+    1.  Parses query parameters: `orderId=ORD-002`.
+    2.  **Path Rewrite**: Detects `orderId` parameter and rewrites the upstream URI to `/sb/orders/ORD-002`.
+    3.  **Value Translation**: If `status=active` was sent, maps it to `status=ACTIVE`.
+    4.  **Paging Defaults**: Applies `pageSize = 20` and `pageStart = 0` as defaults if `limit` and `offset` are omitted.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `ParameterAlignmentMediator` (simulated in `ExternalOrderController`)
-*   **Actions**:
-    1.  Detects `orderId` query parameter inside the Spring Controller.
-    2.  Forwards the request to `/sb/orders/{orderId}` directly instead of the base `/sb/orders` path.
-    3.  Translates query parameter `status` value `active` $\to$ `ACTIVE`.
-    4.  If `limit` is missing, injects `pageSize = 20`. If `offset` is missing, injects `pageStart = 0`.
+#### 3. Southbound Request (Gateway to Backend)
+*   **Method & URL**: `GET http://mock-backend:8080/sb/orders/ORD-002` (Rewritten path)
 
-#### 4. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `GET http://localhost:8080/sb/orders/ORD-001` (Note the path parameter rewrite)
-*   **Headers**: Aligned headers.
-
-#### 5. Southbound Response (Backend to Gateway)
+#### 4. Southbound Response & Northbound Response
 *   **Status**: `200 OK`
-*   **Body**: JSON representing order `ORD-001`.
-
-#### 6. Northbound Response (Gateway to Client)
-*   **Status**: `200 OK`
-*   **Body**: JSON representing order `ORD-001`.
+*   **Body**: JSON representing order `ORD-002`.
 <!-- slide -->
 ## Test 04: Rate Limiting (Req 4 & 12)
 ### Scenario: 11 Requests to External API (Limit: 10/min)
@@ -198,246 +163,159 @@ Client sends 11 rapid requests to the external orders API. The gateway must allo
 ```mermaid
 sequenceDiagram
     autonumber
-    Loop Requests 1 to 10
-        Client->>Gateway: GET /external/v1/orders (Auth: Bearer RATE_LIMIT_TOKEN)
-        Gateway->>Backend: Forward GET /sb/orders
-        Backend-->>Gateway: HTTP 200 OK
-        Gateway-->>Client: HTTP 200 OK
+    loop Request 1 to 10
+        Client->>Kong Gateway: GET /external/v1/orders (Bearer JWT)
+        Note over Kong Gateway: Rate Limit Check:<br/>Counter <= 10
+        Kong Gateway->>Mock Backend: GET /sb/orders
+        Mock Backend-->>Kong Gateway: HTTP 200 OK
+        Kong Gateway-->>Client: HTTP 200 OK
     end
-    Client->>Gateway: Request 11 (within same minute)
-    Note over Gateway: Rate Limiter:<br/>Token bucket empty!
-    Gateway-->>Client: HTTP 429 Too Many Requests
+    Client->>Kong Gateway: Request 11 (Bearer JWT)
+    Note over Kong Gateway: Rate Limit Check:<br/>Counter > 10 (Breach)
+    Kong Gateway-->>Client: HTTP 429 Too Many Requests
 ```
 
-#### 1. Northbound Requests (Client to Gateway)
-*   **Method & URL**: `GET http://localhost:8280/external/v1/orders` (sent 11 times in rapid succession)
-*   **Headers**: `Authorization: Bearer <RATE_LIMIT_TOKEN>` (issued for client `rate-limit-client`)
-
-#### 2. Kong Gateway Processing (Lua Plugin)
+#### 1. Kong Gateway Processing (Lua Plugin)
 *   **Phase**: `access`
 *   **Actions**:
-    1.  Looks up rate limiting key: `rate_limit:rate-limit-client:external:<minute_timestamp>`.
-    2.  Retrieves request count from shared memory `ngx.shared.kong`.
-    3.  For requests 1 to 10: Increments count and allows request to proceed.
-    4.  For request 11: Detects count $\ge 10$ (the threshold limit).
-    5.  Stops execution and terminates the request immediately by calling `kong.response.exit(429, ...)` returning JSON error response.
+    1.  Decodes JWT and extracts client identity: `rate-limit-client`.
+    2.  Checks the rate limit counter key `rate_limit:rate-limit-client:external:current_window` in the shared memory zone `ngx.shared.kong`.
+    3.  For requests 1-10: Counter is incremented, and request is allowed.
+    4.  For request 11: Counter exceeds the configured threshold of `10`. Gateway rejects the request with HTTP status `429`.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `GatewayPolicyFilter` (simulating `RateLimitMediator`)
-*   **Actions**:
-    1.  Retrieves `rateLimitBuckets` map using key `external:rate-limit-client`.
-    2.  Creates or retrieves the `TokenBucket` instance with capacity 10 and refill window of 60 seconds.
-    3.  Calls `bucket.tryConsume()`.
-    4.  For requests 1 to 10: `tryConsume()` returns `true`, decrementing the token count.
-    5.  For request 11: `tryConsume()` returns `false` (no tokens left).
-    6.  Rejects request by calling `sendError(response, HttpStatus.TOO_MANY_REQUESTS, ...)`.
-
-#### 4. Southbound Request / Response (For Request 11)
-*   **Actions**: Upstream server is **never contacted**; the gateway intercepts and rejects the request at the entry boundary.
-
-#### 5. Northbound Response (Gateway to Client for Request 11)
+#### 2. Northbound Response (Gateway to Client for Request 11)
 *   **Status**: `429 Too Many Requests`
 *   **Body**:
     ```json
-    {
-      "error": "RATE_LIMIT_EXCEEDED",
-      "message": "Rate limit exceeded. Maximum 10 requests per minute.",
-      "code": 429
-    }
+    {"error": "RATE_LIMITED", "message": "Rate limit exceeded. Max 10 requests per minute."}
     ```
 <!-- slide -->
-## Test 05: Southbound Protection - Bulkhead (Req 5 & 6)
-### Scenario: 6 Concurrent Requests (Limit: 3)
-Client launches 6 asynchronous requests concurrently. The gateway bulkhead must restrict concurrent connections to the backend to a maximum of 3, allowing 3 to succeed and rejecting 3 immediately with `HTTP 503 Service Unavailable`.
+## Test 05: Southbound Protection (Req 5 & 6)
+### Scenario: Southbound Bulkhead (Concurrency Limit: 3)
+Gateway protects the backend from overload using a bulkhead concurrency limit of 3 concurrent requests for external endpoints.
 
 ```mermaid
 sequenceDiagram
     autonumber
     par Thread 1 to 3
-        Client->>Gateway: GET /external/v1/orders
-        Note over Gateway: Bulkhead: Acquire connection permit (Permits: 3 -> 0)
-        Gateway->>Backend: GET /sb/orders (Processing...)
-    and Thread 4 to 6
-        Client->>Gateway: GET /external/v1/orders
-        Note over Gateway: Bulkhead: Acquire fails (No permits!)
-        Gateway-->>Client: HTTP 503 Service Unavailable
+        Client->>Kong Gateway: GET /external/v1/orders (Bearer JWT)
+        Note over Kong Gateway: Concurrency Check:<br/>Active Connections <= 3
+        Kong Gateway->>Mock Backend: GET /sb/orders (Processing...)
+    and Thread 4
+        Client->>Kong Gateway: GET /external/v1/orders (Bearer JWT)
+        Note over Kong Gateway: Concurrency Check:<br/>Active Connections > 3 (Overload)
+        Kong Gateway-->>Client: HTTP 503 Service Unavailable
     end
-    Backend-->>Gateway: Response from Threads 1 to 3
-    Note over Gateway: Bulkhead: Release permit (Permits: 0 -> 3)
-    Gateway-->>Client: HTTP 200 OK
+    Mock Backend-->>Kong Gateway: HTTP 200 OK (Completing threads 1-3)
+    Kong Gateway-->>Client: HTTP 200 OK (Completing threads 1-3)
 ```
 
-#### 1. Northbound Request (Client to Gateway)
-*   **Method & URL**: `GET http://localhost:8280/external/v1/orders` (6 parallel request curls)
-*   **Headers**: `Authorization: Bearer <EXTERNAL_TOKEN>`
-
-#### 2. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access` $\to$ `log`
+#### 1. Kong Gateway Processing (Lua Plugin)
+*   **Phase**: `access`
 *   **Actions**:
-    1.  `access` phase: Increments shared memory key `bulkhead:/external/v1/orders`.
-    2.  For first 3 requests: Count is $\le 3$. Permitted to proceed.
-    3.  For remaining 3 requests: Count exceeds 3. Immediately rejected with `503 Service Unavailable`.
-    4.  `log` phase: When the 3 successful requests complete, the plugin decrements the shared memory key `bulkhead:/external/v1/orders` back to 0.
+    1.  Checks active connections counter `mife_concurrency:external` in `ngx.shared.kong`.
+    2.  For requests 1-3: Increments the counter and routes requests upstream.
+    3.  For request 4: Counter reaches the maximum threshold of `3`. Gateway rejects the request immediately with HTTP status `503`.
+*   **Phase**: `log`
+    1.  When upstream requests 1-3 finish, the plugin decrements the `mife_concurrency:external` counter.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `GatewayPolicyFilter` (simulating `SbProtectionMediator`)
-*   **Actions**:
-    1.  Looks up bulkhead semaphore for `/external/v1/orders` (initialized with 3 permits).
-    2.  Calls `sem.tryAcquire()`.
-    3.  For first 3 requests: Permits are successfully acquired. Requests are forwarded to filter chain.
-    4.  For remaining 3 requests: `tryAcquire()` returns false. Returns `503 Service Unavailable`.
-    5.  Once the successful request threads finish processing, the `finally` block executes `sem.release()`.
-
-#### 4. Southbound Request (Gateway to Backend)
-*   Only the 3 successful threads send requests to `GET http://localhost:8080/sb/orders`.
-
-#### 5. Northbound Response (Gateway to Client)
-*   **Successful requests**: `200 OK` (JSON Orders)
-*   **Rejected requests**: `503 Service Unavailable`
-    *   **Body**:
-        ```json
-        {
-          "error": "SB_OVERLOADED",
-          "message": "Southbound system is at capacity. Request rejected.",
-          "code": 503
-        }
-        ```
+#### 2. Northbound Response (Gateway to Client for Request 4)
+*   **Status**: `503 Service Unavailable`
+*   **Body**:
+    ```json
+    {"error": "SB_OVERLOADED", "message": "Southbound system is at capacity. Request rejected."}
+    ```
 <!-- slide -->
 ## Test 06: Queue Behavior & Limit (Req 7 & 8)
-### Scenario: 8 Queue Requests (Capacity: 5)
-Client sends requests to the bulk orders endpoint. Gateway must enqueue the first 5 requests (returning `HTTP 202 Accepted`) and reject any additional requests exceeding the queue capacity with `HTTP 503 Service Unavailable`.
+### Scenario: Asynchronous Queue Processing
+Client sends a POST request to `/external/v1/bulk-orders`. The gateway must immediately accept the request (returning `HTTP 202 Accepted`) and process the payload asynchronously via a background worker thread. When the queue exceeds its capacity of 5, excess requests must be rejected with `HTTP 503`.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    Client->>Gateway: POST /external/v1/bulk-orders (Requests 1 to 5)
-    Note over Gateway: Asynchronous Queue:<br/>1. Store payload in memory queue<br/>2. Return 202 Accepted
-    Gateway-->>Client: HTTP 202 Accepted {"status":"QUEUED", "queueId":"..."}
+    Client->>Kong Gateway: POST /external/v1/bulk-orders (Bearer JWT)
+    Note over Kong Gateway: Queue Check:<br/>Queue Size < 5
+    Note over Kong Gateway: Enqueue request in ngx.shared.kong<br/>Start background timer worker
+    Kong Gateway-->>Client: HTTP 202 Accepted (queueId: Q-12345)
     
-    Client->>Gateway: POST /external/v1/bulk-orders (Request 6 - capacity exceeded)
-    Note over Gateway: Queue capacity check:<br/>Queue Full (Max 5)
-    Gateway-->>Client: HTTP 503 Service Unavailable
-    
-    Note over Gateway: Background Worker:<br/>Polls queue, forwards requests to mock backend
-    Gateway->>Backend: POST /sb/orders (Processed in background)
+    Note over Kong Gateway: Background Worker runs:
+    Kong Gateway->>Mock Backend: POST /sb/orders (X-SB-Auth-Token, etc.)
+    Mock Backend-->>Kong Gateway: HTTP 201 Created
 ```
 
-#### 1. Northbound Request (Client to Gateway)
-*   **Method & URL**: `POST http://localhost:8280/external/v1/bulk-orders`
-*   **Body**: JSON representing order to create.
-*   **Headers**: `Authorization: Bearer <EXTERNAL_TOKEN>`
-
-#### 2. Kong Gateway Processing (Lua Plugin)
+#### 1. Kong Gateway Processing (Lua Plugin)
 *   **Phase**: `access`
 *   **Actions**:
-    1.  Determines queue size: `tail - head + 1` from shared dictionary counters.
-    2.  For requests 1 to 5: Enqueues request body and headers in `ngx.shared.kong` memory. Increments tail counter.
-    3.  Spawns background loop handler (`ngx.timer.at`) to poll and drain queue.
-    4.  Exits immediately with `202 Accepted` and `queueId`.
-    5.  For request 6: Detects queue size $\ge 5$ (capacity threshold). Rejects request with `503 Service Unavailable`.
+    1.  Checks queue size in `ngx.shared.kong`. If less than 5, encodes the request payload and headers into JSON.
+    2.  Pushes the item onto the queue list in shared memory.
+    3.  Spawns a background execution loop using `ngx.timer.at` (if not already running).
+    4.  Bypasses upstream routing and exits immediately with `202 Accepted`.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `GatewayPolicyFilter` & `SbProtectionMediator` (simulated in `ExternalBulkOrderController`)
+#### 2. Background Worker Processing
 *   **Actions**:
-    1.  `ExternalBulkOrderController` keeps an in-memory `LinkedBlockingQueue` (capacity 5).
-    2.  For requests 1 to 5: Offers request object to the queue.
-    3.  A background `@Scheduled` thread polls from the queue every 1 second and executes REST calls to the mock backend.
-    4.  Returns `202 Accepted` with a generated `queueId`.
-    5.  For request 6: Queue is full, `queue.offer()` returns false.
-    6.  Throws custom exception, handled by `GlobalExceptionHandler` returning `503 Service Unavailable`.
+    1.  Wakes up periodically, pops an item from the queue head, and creates an HTTP client (`resty.http`).
+    2.  Makes an asynchronous `POST` call to `http://mock-backend:8080/sb/orders` with the enqueued body and aligned headers.
+    3.  Increments the queue head index upon successful delivery.
 
-#### 4. Southbound Request (Gateway to Backend)
-*   Executed asynchronously by the background task: `POST http://localhost:8080/sb/orders` (payload contains the queued bulk order).
-
-#### 5. Northbound Response (Gateway to Client)
-*   **Requests 1-5**: `202 Accepted`
+#### 3. Northbound Response (Gateway to Client)
+*   **Status**: `202 Accepted`
+*   **Body**:
     ```json
     {
       "status": "QUEUED",
-      "message": "Bulk order request queued successfully",
-      "queueId": "8f8ac39b-e85d-4f01-9a7c-dc92842fa88a"
-    }
-    ```
-*   **Requests 6-8**: `503 Service Unavailable`
-    ```json
-    {
-      "error": "QUEUE_FULL",
-      "message": "Bulk order queue is at capacity. Please try again later.",
-      "code": 503
+      "message": "Request queued for processing",
+      "queueId": "Q-836671",
+      "queueSize": 1,
+      "queueCapacity": 5
     }
     ```
 <!-- slide -->
 ## Test 07: Authentication per API & Scopes (Req 9)
-### Scenario: Token with Invalid/Missing Scopes
-Client tries to access a write endpoint (`POST /external/v1/orders`) using a token that only has read permissions (`orders:read`). Gateway must reject the request with `HTTP 403 Forbidden`.
+### Scenario: Token & Scope Verification
+Enforces OAuth2 token validity and scopes per route (e.g. `orders:read` vs `orders:write`).
 
 ```mermaid
 sequenceDiagram
     autonumber
-    Client->>Gateway: POST /external/v1/orders (Auth: Bearer LIMITED_TOKEN)
-    Note over Gateway: Scope Checking:<br/>Endpoint requires 'orders:write'<br/>Token only has 'orders:read' -> REJECT
-    Gateway-->>Client: HTTP 403 Forbidden
+    Client->>Kong Gateway: POST /external/v1/orders (Bearer JWT with scope orders:read)
+    Note over Kong Gateway: Auth Verification:<br/>Required scope: orders:write<br/>Client scope: orders:read (Mismatch!)
+    Kong Gateway-->>Client: HTTP 403 Forbidden
 ```
 
-#### 1. Northbound Request (Client to Gateway)
-*   **Method & URL**: `POST http://localhost:8280/external/v1/orders`
-*   **Headers**: `Authorization: Bearer <LIMITED_TOKEN>` (contains scope `orders:read` only)
-*   **Body**: `{"product": "API Test", "amount": 100}`
-
-#### 2. Kong Gateway Processing (Lua Plugin)
+#### 1. Kong Gateway Processing (Lua Plugin)
 *   **Phase**: `access`
 *   **Actions**:
-    1.  Validates JWT structure, expiry, and signature.
-    2.  Parses scopes claim: `scope = "orders:read"`.
-    3.  Identifies required scope for route: `POST /external/v1/orders` requires `orders:write`.
-    4.  Finds that required scope is missing.
-    5.  Stops request propagation and returns `403 Forbidden`.
+    1.  Verifies the presence and validity of the Bearer JWT token.
+    2.  Retrieves scopes from `payload.scope`.
+    3.  Validates if the user's scope matches the endpoint's requirements:
+        - `GET /orders` $\to$ requires `orders:read`
+        - `POST /orders` $\to$ requires `orders:write`
+    4.  If mismatch occurs, exits immediately with HTTP status `403`.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `GatewayPolicyFilter`
-*   **Actions**:
-    1.  Validates and parses the JWT token claims.
-    2.  Retrieves required scope for request URL/Method combination: `orders:write`.
-    3.  Validates if the token's scope claim contains the required scope.
-    4.  Since it only has `orders:read`, it halts the filter chain and calls `sendError(response, HttpStatus.FORBIDDEN, "FORBIDDEN", ...)`.
-
-#### 4. Upstream Request
-*   Upstream server is **never contacted**.
-
-#### 5. Northbound Response (Gateway to Client)
+#### 2. Northbound Response (Gateway to Client)
 *   **Status**: `403 Forbidden`
 *   **Body**:
     ```json
-    {
-      "error": "FORBIDDEN",
-      "message": "Missing required scope: orders:write",
-      "code": 403
-    }
+    {"error": "FORBIDDEN", "message": "Missing required scope: orders:write"}
     ```
 <!-- slide -->
 ## Test 08: SOAP to REST Transformation (Req 10)
-### Scenario: XML SOAP to REST JSON conversion
-Client sends an XML SOAP request. The gateway must extract the order ID from the XML, make a REST GET call to the backend, parse the JSON response, and convert it back to a SOAP XML response envelope.
+### Scenario: XML SOAP Body rewritten to REST JSON Request
+Client sends a SOAP XML request to retrieve an order. The gateway translates it into a REST JSON request, calls the REST backend, and translates the REST JSON response back into a SOAP XML response envelope.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    Client->>Gateway: POST /external/v1/soap/orders (SOAP XML Envelope)
-    Note over Gateway: SOAP to REST:<br/>1. Parse SOAP XML and extract orderId<br/>2. Make REST call to backend
-    Gateway->>Backend: GET /sb/orders/ORD-001 (REST JSON)
-    Backend-->>Gateway: HTTP 200 OK (JSON Order)
-    Note over Gateway: REST to SOAP:<br/>Map JSON fields into SOAP XML response Envelope
-    Gateway-->>Client: HTTP 200 OK (SOAP XML Envelope)
+    Client->>Kong Gateway: POST /external/v1/soap/orders (SOAP XML payload)
+    Note over Kong Gateway: access phase:<br/>1. Extract orderId from SOAP XML body<br/>2. Rewrite method to GET and path to /sb/orders/{id}
+    Kong Gateway->>Mock Backend: GET /sb/orders/ORD-001 (REST Call)
+    Mock Backend-->>Kong Gateway: HTTP 200 OK (REST JSON Response)
+    Note over Kong Gateway: body_filter phase:<br/>Decode JSON and construct SOAP Envelope
+    Kong Gateway-->>Client: HTTP 200 OK (SOAP XML Response)
 ```
 
 #### 1. Northbound Request (Client to Gateway)
 *   **Method & URL**: `POST http://localhost:8280/external/v1/soap/orders`
-*   **Headers**:
-    ```http
-    Content-Type: text/xml
-    SOAPAction: "GetOrder"
-    Authorization: Bearer <EXTERNAL_TOKEN>
-    ```
 *   **Body**:
     ```xml
     <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ord="http://mife.com/orders">
@@ -449,34 +327,25 @@ sequenceDiagram
     </soapenv:Envelope>
     ```
 
-#### 2. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access` $\to$ `body_filter`
+#### 2. Kong Gateway Access Phase
 *   **Actions**:
-    1.  `access` phase: Extracts `<ord:orderId>` text from XML request using regex/XML parsing (`ORD-001`).
-    2.  Rewrites path to `/sb/orders/ORD-001` and method to `GET`. Sets `Content-Type: application/json`.
-    3.  `body_filter` phase: Captures REST JSON response from backend.
-    4.  Decodes JSON body and maps fields into a SOAP response envelope template.
-    5.  Replaces response body with the SOAP XML and updates `Content-Type: text/xml`.
+    1.  Extracts `<ord:orderId>ORD-001</ord:orderId>` from raw request body via pattern matching.
+    2.  Changes request method to `GET` and upstream path to `/sb/orders/ORD-001`.
+    3.  Sets `ngx.ctx.soap_to_rest = true` flag.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `ExternalSoapToRestController` & `SoapRestTransformService`
+#### 3. Southbound Request (Gateway to Backend)
+*   **Method & URL**: `GET http://mock-backend:8080/sb/orders/ORD-001`
+
+#### 4. Southbound Response (Backend to Gateway)
+*   **Body**: REST JSON representing order `ORD-001`.
+
+#### 5. Kong Gateway Body Filter Phase
 *   **Actions**:
-    1.  `ExternalSoapToRestController` forwards payload to `SoapRestTransformService.handleSoapToRest()`.
-    2.  XML parser builds DOM Document, evaluates XPath `//*[local-name()='orderId']` to extract `ORD-001`.
-    3.  Executes REST request to mock backend `/sb/orders/ORD-001` with `Accept: application/json` header.
-    4.  Parses JSON response into Map, feeds values into SOAP response template string (`buildSoapResponse()`).
-    5.  Returns a `ResponseEntity` with SOAP XML body and `Content-Type: text/xml`.
-
-#### 4. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `GET http://localhost:8080/sb/orders/ORD-001`
-*   **Headers**: `Accept: application/json`
-
-#### 5. Southbound Response (Backend to Gateway)
-*   **Status**: `200 OK`
-*   **Body**: JSON representing order `ORD-001`.
+    1.  Detects `soap_to_rest` flag. Decodes JSON response.
+    2.  Builds XML SOAP envelope enclosing the order fields (`orderId`, `customerName`, `product`, `amount`, `status`, `createdAt`).
+    3.  Rewrites Content-Type header to `text/xml`.
 
 #### 6. Northbound Response (Gateway to Client)
-*   **Status**: `200 OK`
 *   **Body**:
     ```xml
     <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ord="http://mife.com/orders">
@@ -485,135 +354,88 @@ sequenceDiagram
         <ord:GetOrderResponse>
           <ord:orderId>ORD-001</ord:orderId>
           <ord:customerName>Alice Johnson</ord:customerName>
-          <ord:product>Enterprise License - Gold</ord:product>
-          <ord:amount>2500.0</ord:amount>
-          <ord:status>ACTIVE</ord:status>
-          <ord:createdAt>2025-01-15T10:30:00Z</ord:createdAt>
+          ...
         </ord:GetOrderResponse>
       </soapenv:Body>
     </soapenv:Envelope>
     ```
 <!-- slide -->
 ## Test 09: REST to SOAP Transformation (Req 11)
-### Scenario: JSON to XML SOAP conversion
-Client sends a JSON request. The gateway must map the JSON fields into a SOAP envelope, call the SOAP backend service, parse the XML SOAP response, and return it to the client as JSON.
+### Scenario: JSON Payload translated to SOAP XML Request
+Client sends a REST JSON payment request. The gateway translates it into an XML SOAP body, calls the SOAP backend payment service, and translates the SOAP XML response envelope back into a REST JSON payload.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    Client->>Gateway: POST /external/v1/payments (JSON Body)
-    Note over Gateway: REST to SOAP:<br/>Convert JSON properties into SOAP request Envelope
-    Gateway->>Backend: POST /sb/soap/payments (SOAP XML)
-    Backend-->>Gateway: HTTP 200 OK (SOAP XML Response)
-    Note over Gateway: SOAP to REST:<br/>Extract values from XML, convert to JSON
-    Gateway-->>Client: HTTP 200 OK (JSON Body)
+    Client->>Kong Gateway: POST /external/v1/payments (JSON Payload)
+    Note over Kong Gateway: access phase:<br/>1. Parse JSON fields (amount, currency, etc.)<br/>2. Build XML SOAP envelope<br/>3. Set Content-Type to text/xml
+    Kong Gateway->>Mock Backend: POST /sb/soap/payments (SOAP XML Call)
+    Mock Backend-->>Kong Gateway: HTTP 200 OK (SOAP XML Response)
+    Note over Kong Gateway: body_filter phase:<br/>Extract fields from SOAP response and build JSON
+    Kong Gateway-->>Client: HTTP 200 OK (JSON Response)
 ```
 
 #### 1. Northbound Request (Client to Gateway)
 *   **Method & URL**: `POST http://localhost:8280/external/v1/payments`
-*   **Headers**:
-    ```http
-    Content-Type: application/json
-    Authorization: Bearer <EXTERNAL_TOKEN>
+*   **Body**:
+    ```json
+    {"orderId":"ORD-001","amount":"99.99","currency":"usd","description":"Payment for order"}
     ```
-*   **Body**: `{"orderId":"ORD-001","amount":"99.99","currency":"usd","description":"Payment"}`
 
-#### 2. Kong Gateway Processing (Lua Plugin)
-*   **Phase**: `access` $\to$ `body_filter`
+#### 2. Kong Gateway Access Phase
 *   **Actions**:
-    1.  `access` phase: Decodes request JSON using `cjson`.
-    2.  Formats values into a SOAP request body (`ProcessPayment` XML).
-    3.  Sets method to `POST`, sets header `SOAPAction: "ProcessPayment"` and path to `/sb/soap/payments`.
-    4.  `body_filter` phase: Captures XML response from backend.
-    5.  Uses regex/XML helper to extract `transactionId`, `status`, and `message` from SOAP response.
-    6.  Encodes values into a JSON string and updates `Content-Type: application/json`.
+    1.  Decodes the JSON body. Formats `amount` to two decimal places (`99.99`) and converts `currency` to uppercase (`USD`).
+    2.  Builds the XML SOAP Envelope (`<pay:ProcessPayment>`).
+    3.  Sets the HTTP method to `POST` and path to `/sb/soap/payments`.
+    4.  Changes headers to `Content-Type: text/xml` and `SOAPAction: "ProcessPayment"`.
+    5.  Sets `ngx.ctx.rest_to_soap = true` flag.
 
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `ExternalRestToSoapController` & `SoapRestTransformService`
+#### 3. Southbound Request (Gateway to Backend)
+*   **Method & URL**: `POST http://mock-backend:8080/sb/soap/payments`
+*   **Body**: SOAP XML Envelope payload.
+
+#### 4. Southbound Response (Backend to Gateway)
+*   **Body**: SOAP XML ProcessPaymentResponse payload.
+
+#### 5. Kong Gateway Body Filter Phase
 *   **Actions**:
-    1.  `ExternalRestToSoapController` forwards payload to `SoapRestTransformService.handleRestToSoap()`.
-    2.  `handleRestToSoap` parses JSON string into map using `ObjectMapper`.
-    3.  Formats values into a SOAP request body string (`buildSoapRequestEnvelope()`).
-    4.  Calls backend SOAP endpoint `/sb/soap/payments` with `Content-Type: text/xml` and `SOAPAction` headers.
-    5.  XML parser parses the returned SOAP XML response, extracts values via XPath.
-    6.  Builds JSON output string and returns `ResponseEntity` with `Content-Type: application/json`.
-
-#### 4. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `POST http://localhost:8080/sb/soap/payments`
-*   **Headers**: `Content-Type: text/xml`, `SOAPAction: "ProcessPayment"`
-*   **Body**: XML SOAP Envelope wrapping `<pay:ProcessPayment>`.
-
-#### 5. Southbound Response (Backend to Gateway)
-*   **Status**: `200 OK`
-*   **Body**: SOAP Envelope XML containing transaction details.
+    1.  Detects `rest_to_soap` flag.
+    2.  Extracts `<pay:transactionId>`, `<pay:status>`, and `<pay:message>` values from the SOAP XML body via pattern matching.
+    3.  Encodes these parameters into a clean JSON response payload.
+    4.  Sets Content-Type header to `application/json`.
 
 #### 6. Northbound Response (Gateway to Client)
-*   **Status**: `200 OK`
 *   **Body**:
     ```json
     {
-      "transactionId": "TXN-8a08ea2d-959a-4a33-a591-09a41f4d253a",
+      "transactionId": "TXN-88de107a-bc4c-4f67-8ebc-ffb8c481cd46",
       "status": "SUCCESS",
       "message": "Payment processed for order ORD-001, amount 99.99 USD"
     }
     ```
 <!-- slide -->
 ## Test 10: Internal & External Separation (Req 12)
-### Scenario: Filter Sensitive Fields
-Client calls the external API. Gateway must strip sensitive fields (`internalNotes`, `costPrice`, `supplierCode`, etc.) before returning the response. When calling the internal API, the fields must pass through untouched.
+### Scenario: Strip sensitive internal fields for External Client
+Gateway recursively filters out internal fields (`internalNotes`, `costPrice`, `supplierCode`, `internalId`, `debugInfo`, `auditTrail`, `creditLimit`) and response headers (`X-SB-Internal-Trace`, `X-SB-Debug`) for external client requests, while allowing them for internal client requests.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    Client->>Gateway: GET /external/v1/orders (External Scope)
-    Gateway->>Backend: GET /sb/orders
-    Backend-->>Gateway: HTTP 200 (JSON with internalNotes, costPrice)
-    Note over Gateway: Filter Phase:<br/>Strips internal fields from JSON body
-    Gateway-->>Client: HTTP 200 (JSON Cleaned)
-    
-    Client->>Gateway: GET /internal/v1/orders (Internal Scope)
-    Gateway->>Backend: GET /sb/orders
-    Backend-->>Gateway: HTTP 200 (JSON with internalNotes, costPrice)
-    Note over Gateway: Filter Phase (Internal Route):<br/>Passes all fields unchanged
-    Gateway-->>Client: HTTP 200 (JSON Complete)
+    Client->>Kong Gateway: GET /external/v1/orders (External Profile)
+    Kong Gateway->>Mock Backend: GET /sb/orders
+    Mock Backend-->>Kong Gateway: HTTP 200 (JSON + internal fields)
+    Note over Kong Gateway: body_filter phase:<br/>Detects external service profile<br/>Recursively removes internal fields from JSON body
+    Kong Gateway-->>Client: HTTP 200 (Clean JSON)
 ```
 
-#### 1. Northbound Requests (Client to Gateway)
-*   **External Call**: `GET http://localhost:8280/external/v1/orders` (Auth: `Bearer <EXTERNAL_TOKEN>`)
-*   **Internal Call**: `GET http://localhost:8280/internal/v1/orders` (Auth: `Bearer <INTERNAL_TOKEN>`)
-
-#### 2. Kong Gateway Processing (Lua Plugin)
+#### 1. Kong Gateway Processing (Lua Plugin)
 *   **Phase**: `body_filter`
 *   **Actions**:
-    1.  Decodes response body JSON.
-    2.  For **External API**: Recursively parses the table and removes keys matching the blacklist: `costPrice`, `internalNotes`, `supplierCode`, `internalId`, `debugInfo`, `auditTrail`. Re-serializes to JSON.
-    3.  For **Internal API**: Detects `is_internal = true` config flag, bypasses blacklist filter and returns backend body.
-
-#### 3. WSO2 Gateway Processing (Java Mediators)
-*   **Phase**: `GatewayService` (simulating `ResponseFilterMediator`)
-*   **Actions**:
-    1.  Executes the HTTP call to the mock backend.
-    2.  For **External API** (where `isInternal` parameter is false):
-        *   `filterSensitiveFields()` decodes response body JSON using `ObjectMapper`.
-        *   Traverses the JSON map/list and removes blacklisted keys.
-        *   Re-serializes map to JSON string.
-    3.  For **Internal API** (where `isInternal` is true):
-        *   Bypasses the filtering step, forwarding the response body exactly as received.
-
-#### 4. Southbound Request (Gateway to Backend)
-*   **Method & URL**: `GET http://localhost:8080/sb/orders?pageStart=0&pageSize=20`
-
-#### 5. Southbound Response (Backend to Gateway)
-*   **Status**: `200 OK`
-*   **Body**: JSON list of orders containing all properties (including internal fields).
-
-#### 6. Northbound Response (Gateway to Client)
-*   **External Call**:
-    ```json
-    {"orders":[{"id":"1","orderId":"ORD-001","customerName":"Alice Johnson","product":"Enterprise License - Gold","amount":2500.0,"status":"ACTIVE","createdAt":"2025-01-15T10:30:00Z"}]}
-    ```
-*   **Internal Call**:
-    ```json
-    {"orders":[{"id":"1","orderId":"ORD-001","customerName":"Alice Johnson","product":"Enterprise License - Gold","amount":2500.0,"status":"ACTIVE","createdAt":"2025-01-15T10:30:00Z","internalNotes":"Priority customer - expedited processing","costPrice":1800.0,"supplierCode":"SUP-ACME-001","internalId":"INT-ORD-0001","debugInfo":"debug:order_pipeline=v2"}]}
-    ```
+    1.  Detects that the request matches an external route (e.g. `/external/v1/orders`).
+    2.  Decodes the response body JSON.
+    3.  Traverses the response structure recursively and strips prohibited fields.
+    4.  Re-encodes the clean structure back to JSON.
+*   **Phase**: `header_filter`
+    1.  Strips headers `X-SB-Internal-Trace` and `X-SB-Debug`.
 ```
+````

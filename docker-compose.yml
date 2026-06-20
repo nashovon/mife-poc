@@ -2,14 +2,41 @@ version: '3.8'
 
 services:
   # ──────────────────────────────────────────────
-  # Kong API Gateway — DB-less Mode
-  #   Auth, rate limiting, header/token/parameter alignments, SOAP↔REST
+  # WSO2 API Manager – Management & Key Manager Plane
+  #   Console available at: https://localhost:9443/publisher
+  #                         https://localhost:9443/devportal
+  # ──────────────────────────────────────────────
+  apim:
+    build:
+      context: ./apim-resources
+      dockerfile: Dockerfile
+    container_name: mife-apim
+    ports:
+      - "8380:8280"   # Re-route Key Manager HTTP to port 8380
+      - "8343:8243"   # Re-route Key Manager HTTPS to port 8343
+      - "9443:9443"   # Publisher / DevPortal / Admin portal
+    environment:
+      - JAVA_OPTS=-Xms256m -Xmx512m
+    volumes:
+      - apim-data:/home/wso2carbon/wso2am-4.3.0/repository/database
+    healthcheck:
+      test: ["CMD", "curl", "-k", "-f", "https://localhost:9443/carbon/admin/login.jsp"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    networks:
+      - mife-network
+
+  # ──────────────────────────────────────────────
+  # Kong API Gateway – Data Plane (Runtime Proxy)
+  #   Routes client traffic on port 8280
   # ──────────────────────────────────────────────
   kong:
     image: kong:3.6
     container_name: mife-kong
     ports:
-      - "8280:8280"   # NB Proxy Port
+      - "8280:8280"   # Main Gateway Proxy Port
       - "8001:8001"   # Kong Admin API
     environment:
       - KONG_DATABASE=off
@@ -33,8 +60,7 @@ services:
       - mife-network
 
   # ──────────────────────────────────────────────
-  # Mock Southbound Backend — Spring Boot
-  #   Simulates REST + SOAP backend systems
+  # Mock Southbound Backend – Spring Boot
   # ──────────────────────────────────────────────
   mock-backend:
     build:
@@ -43,6 +69,8 @@ services:
     container_name: mife-mock-backend
     ports:
       - "8080:8080"
+    environment:
+      - JAVA_TOOL_OPTIONS=-Xms32m -Xmx64m
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
       interval: 10s
@@ -51,6 +79,9 @@ services:
       start_period: 30s
     networks:
       - mife-network
+
+volumes:
+  apim-data:
 
 networks:
   mife-network:
