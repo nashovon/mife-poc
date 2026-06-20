@@ -3,38 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/tokens.env"
-
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
-
-PASS_COUNT=0
-FAIL_COUNT=0
-
-pass_test() {
-  PASS_COUNT=$((PASS_COUNT + 1))
-  echo -e "  ${GREEN}✓ PASS${NC}: $1"
-}
-
-fail_test() {
-  FAIL_COUNT=$((FAIL_COUNT + 1))
-  echo -e "  ${RED}✗ FAIL${NC}: $1"
-  [ -n "${2:-}" ] && echo -e "    ${RED}Reason: $2${NC}"
-}
-
-print_summary() {
-  echo ""
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  echo -e "${BLUE}  Results: ${GREEN}$PASS_COUNT passed${NC}, ${RED}$FAIL_COUNT failed${NC}"
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  [ $FAIL_COUNT -gt 0 ] && exit 1 || exit 0
-}
-
-trap print_summary EXIT
-
-GATEWAY="http://localhost:8280"
+source "$SCRIPT_DIR/test_helper.sh"
 
 echo ""
 echo -e "${BLUE}╔══════════════════════════════════════════════════════╗${NC}"
@@ -53,12 +22,8 @@ RESULTS_FILE=$(mktemp)
 send_request() {
   # Add a tiny initial sleep to let them pile up slightly
   sleep 0.1
-  # Make request. The mock backend has a tiny delay or we just run them concurrently to hit the gateway semaphore limit.
-  # Since the gateway semaphore is checked in the filter, sending them concurrently will trigger the limit immediately.
-  local res=$(curl -s -w "%{http_code}" -o /dev/null \
-    -H "Authorization: Bearer $EXTERNAL_TOKEN" \
-    "$GATEWAY/external/v1/orders")
-  echo "$res" >> "$RESULTS_FILE"
+  call_api "GET" "$GATEWAY/external/v1/orders" -H "Authorization: Bearer $EXTERNAL_TOKEN"
+  echo "$LAST_STATUS" >> "$RESULTS_FILE"
 }
 
 # Run 6 requests in the background
@@ -82,8 +47,5 @@ rm -f "$RESULTS_FILE"
 if [ "$STATUS_503_COUNT" -gt 0 ]; then
   pass_test "At least one request was rejected with HTTP 503 Service Unavailable (Reject/Discard protection)"
 else
-  # If we hit rate limits or if it didn't trigger, double check.
-  # Since it's local in-memory, if they ran too fast in sequence rather than parallel, it might not hit.
-  # Let's verify we got some 503s.
   fail_test "At least one request was rejected with HTTP 503 Service Unavailable" "All requests succeeded or failed otherwise. Check gateway concurrency logs."
 fi

@@ -3,48 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/tokens.env"
-
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
-
-PASS_COUNT=0
-FAIL_COUNT=0
-
-pass_test() {
-  PASS_COUNT=$((PASS_COUNT + 1))
-  echo -e "  ${GREEN}✓ PASS${NC}: $1"
-}
-
-fail_test() {
-  FAIL_COUNT=$((FAIL_COUNT + 1))
-  echo -e "  ${RED}✗ FAIL${NC}: $1"
-  [ -n "${2:-}" ] && echo -e "    ${RED}Reason: $2${NC}"
-}
-
-assert_status() {
-  local actual="$1"
-  local expected="$2"
-  local test_desc="$3"
-  if [ "$actual" = "$expected" ]; then
-    pass_test "$test_desc (HTTP $actual)"
-  else
-    fail_test "$test_desc" "Expected HTTP $expected, got HTTP $actual"
-  fi
-}
-
-assert_contains() {
-  local body="$1"
-  local expected="$2"
-  local test_desc="$3"
-  if echo "$body" | grep -q "$expected"; then
-    pass_test "$test_desc"
-  else
-    fail_test "$test_desc" "Response does not contain '$expected'"
-  fi
-}
+source "$SCRIPT_DIR/test_helper.sh"
 
 assert_not_contains() {
   local body="$1"
@@ -57,18 +16,6 @@ assert_not_contains() {
   fi
 }
 
-print_summary() {
-  echo ""
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  echo -e "${BLUE}  Results: ${GREEN}$PASS_COUNT passed${NC}, ${RED}$FAIL_COUNT failed${NC}"
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  [ $FAIL_COUNT -gt 0 ] && exit 1 || exit 0
-}
-
-trap print_summary EXIT
-
-GATEWAY="http://localhost:8280"
-
 echo ""
 echo -e "${BLUE}╔══════════════════════════════════════════════════════╗${NC}"
 echo -e "${BLUE}║  TEST 10: Internal/External API Separation (Req 12) ║${NC}"
@@ -80,22 +27,17 @@ echo ""
 # ─────────────────────────────────────────────────────────
 echo -e "${YELLOW}TEST 10.1: External API - verify internal fields are stripped${NC}"
 
-RESPONSE=$(curl -s -w "\n%{http_code}" \
-  --connect-timeout 10 --max-time 30 \
-  -X GET "$GATEWAY/external/v1/orders" \
-  -H "Authorization: Bearer $EXTERNAL_TOKEN")
+call_api "GET" "$GATEWAY/external/v1/orders" \
+  -H "Authorization: Bearer $EXTERNAL_TOKEN"
 
-HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
-RESPONSE_BODY=$(echo "$RESPONSE" | sed '$d')
+assert_status "$LAST_STATUS" "200" "GET /external/v1/orders with EXTERNAL_TOKEN"
 
-assert_status "$HTTP_STATUS" "200" "GET /external/v1/orders with EXTERNAL_TOKEN"
-
-assert_not_contains "$RESPONSE_BODY" "internalNotes" "External response does NOT contain 'internalNotes'"
-assert_not_contains "$RESPONSE_BODY" "costPrice" "External response does NOT contain 'costPrice'"
-assert_not_contains "$RESPONSE_BODY" "supplierCode" "External response does NOT contain 'supplierCode'"
+assert_not_contains "$LAST_BODY" "internalNotes" "External response does NOT contain 'internalNotes'"
+assert_not_contains "$LAST_BODY" "costPrice" "External response does NOT contain 'costPrice'"
+assert_not_contains "$LAST_BODY" "supplierCode" "External response does NOT contain 'supplierCode'"
 
 echo -e "  ${BLUE}External response body (first 500 chars):${NC}"
-echo "$RESPONSE_BODY" | head -c 500
+echo "$LAST_BODY" | head -c 500
 echo ""
 
 # ─────────────────────────────────────────────────────────
@@ -104,27 +46,22 @@ echo ""
 echo ""
 echo -e "${YELLOW}TEST 10.2: Internal API - verify internal fields are present${NC}"
 
-RESPONSE=$(curl -s -w "\n%{http_code}" \
-  --connect-timeout 10 --max-time 30 \
-  -X GET "$GATEWAY/internal/v1/orders" \
-  -H "Authorization: Bearer $INTERNAL_TOKEN")
+call_api "GET" "$GATEWAY/internal/v1/orders" \
+  -H "Authorization: Bearer $INTERNAL_TOKEN"
 
-HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
-RESPONSE_BODY=$(echo "$RESPONSE" | sed '$d')
-
-assert_status "$HTTP_STATUS" "200" "GET /internal/v1/orders with INTERNAL_TOKEN"
+assert_status "$LAST_STATUS" "200" "GET /internal/v1/orders with INTERNAL_TOKEN"
 
 # Check if at least one internal field is present
 FOUND_INTERNAL_FIELD=false
-if echo "$RESPONSE_BODY" | grep -q "internalNotes"; then
+if echo "$LAST_BODY" | grep -q "internalNotes"; then
   FOUND_INTERNAL_FIELD=true
   pass_test "Internal response contains 'internalNotes'"
 fi
-if echo "$RESPONSE_BODY" | grep -q "costPrice"; then
+if echo "$LAST_BODY" | grep -q "costPrice"; then
   FOUND_INTERNAL_FIELD=true
   pass_test "Internal response contains 'costPrice'"
 fi
-if echo "$RESPONSE_BODY" | grep -q "supplierCode"; then
+if echo "$LAST_BODY" | grep -q "supplierCode"; then
   FOUND_INTERNAL_FIELD=true
   pass_test "Internal response contains 'supplierCode'"
 fi
@@ -134,7 +71,7 @@ if [ "$FOUND_INTERNAL_FIELD" = false ]; then
 fi
 
 echo -e "  ${BLUE}Internal response body (first 500 chars):${NC}"
-echo "$RESPONSE_BODY" | head -c 500
+echo "$LAST_BODY" | head -c 500
 echo ""
 
 # ─────────────────────────────────────────────────────────
@@ -152,17 +89,11 @@ EXTERNAL_GOT_429=false
 EXTERNAL_LAST_STATUS=""
 
 for i in $(seq 1 11); do
-  RESP=$(curl -s -o /dev/null -w "%{http_code}" \
-    --connect-timeout 10 --max-time 30 \
-    -X GET "$GATEWAY/external/v1/orders" \
-    -H "Authorization: Bearer $RATE_LIMIT_TOKEN")
-  EXTERNAL_LAST_STATUS="$RESP"
-  if [ "$RESP" = "429" ]; then
+  call_api "GET" "$GATEWAY/external/v1/orders" -H "Authorization: Bearer $RATE_LIMIT_TOKEN"
+  EXTERNAL_LAST_STATUS="$LAST_STATUS"
+  if [ "$LAST_STATUS" = "429" ]; then
     EXTERNAL_GOT_429=true
-    echo -e "    ${BLUE}Request $i: HTTP $RESP (rate limited)${NC}"
     break
-  else
-    echo -e "    ${BLUE}Request $i: HTTP $RESP${NC}"
   fi
 done
 
@@ -179,14 +110,10 @@ INTERNAL_ALL_200=true
 INTERNAL_FAIL_STATUS=""
 
 for i in $(seq 1 11); do
-  RESP=$(curl -s -o /dev/null -w "%{http_code}" \
-    --connect-timeout 10 --max-time 30 \
-    -X GET "$GATEWAY/internal/v1/orders" \
-    -H "Authorization: Bearer $RATE_LIMIT_INTERNAL_TOKEN")
-  echo -e "    ${BLUE}Request $i: HTTP $RESP${NC}"
-  if [ "$RESP" != "200" ]; then
+  call_api "GET" "$GATEWAY/internal/v1/orders" -H "Authorization: Bearer $RATE_LIMIT_INTERNAL_TOKEN"
+  if [ "$LAST_STATUS" != "200" ]; then
     INTERNAL_ALL_200=false
-    INTERNAL_FAIL_STATUS="$RESP"
+    INTERNAL_FAIL_STATUS="$LAST_STATUS"
   fi
 done
 
@@ -202,16 +129,11 @@ fi
 echo ""
 echo -e "${YELLOW}TEST 10.4: External token cannot access internal API (scope enforcement)${NC}"
 
-RESPONSE=$(curl -s -w "\n%{http_code}" \
-  --connect-timeout 10 --max-time 30 \
-  -X GET "$GATEWAY/internal/v1/orders" \
-  -H "Authorization: Bearer $EXTERNAL_TOKEN")
+call_api "GET" "$GATEWAY/internal/v1/orders" \
+  -H "Authorization: Bearer $EXTERNAL_TOKEN"
 
-HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
-RESPONSE_BODY=$(echo "$RESPONSE" | sed '$d')
-
-assert_status "$HTTP_STATUS" "403" "GET /internal/v1/orders with EXTERNAL_TOKEN returns 403 (forbidden)"
+assert_status "$LAST_STATUS" "403" "GET /internal/v1/orders with EXTERNAL_TOKEN returns 403 (forbidden)"
 
 echo -e "  ${BLUE}Response body:${NC}"
-echo "$RESPONSE_BODY" | head -c 300
+echo "$LAST_BODY" | head -c 300
 echo ""

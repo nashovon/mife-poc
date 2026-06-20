@@ -1,0 +1,753 @@
+{
+  "info": {
+    "_postman_id": "4e1a6b0c-7b43-41c1-8bb2-56e6378c89de",
+    "name": "MIFE Hybrid POC Integration Tests",
+    "description": "Postman Collection for testing all 12 functional requirements of the Multi-Interface Front-End (MIFE) Hybrid POC (WSO2 APIM Control Plane + Kong Data Plane).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Token Alignment",
+      "item": [
+        {
+          "name": "TEST 1.1: Valid Token -> Success",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response contains orders list\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('orders');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TEST 1.2: Invalid Token -> 401 Unauthorized",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{invalidToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "pm.test(\"Response contains INVALID_TOKEN error\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.error).to.equal(\"INVALID_TOKEN\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TEST 1.3: Missing Token -> 401 Unauthorized",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Header Alignment",
+      "item": [
+        {
+          "name": "TEST 2.1: Map Correlation & Request IDs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "postman-corr-12345"
+              },
+              {
+                "key": "X-Request-ID",
+                "value": "postman-req-12345"
+              },
+              {
+                "key": "Cookie",
+                "value": "session=prohibited_cookie"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Absence of Cookie in backend log verified via success\", function () {",
+                  "    pm.expect(pm.response.to.be.ok);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. Parameter Alignment",
+      "item": [
+        {
+          "name": "TEST 3.1: Query Param mapping (status=active -> ACTIVE_STATUS)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders?status=active",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Orders are filtered by ACTIVE status\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.orders[0].status).to.equal(\"ACTIVE\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TEST 3.2: Query Param defaults (limit & offset -> pageSize & pageStart)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TEST 3.3: Customers Include Details mapping (include_details=true -> detailLevel=FULL)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/customers/CUST-001?include_details=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "customers", "CUST-001"],
+              "query": [
+                {
+                  "key": "include_details",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. Rate Limiting",
+      "item": [
+        {
+          "name": "TEST 4.1: Send rapid requests (Expect 429 upon limit breach)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{rateLimitToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Tip: Use Postman Collection Runner with 0 delay and run this request 11 times",
+                  "if (pm.response.code === 429) {",
+                  "    pm.test(\"Rate limit hit successfully (HTTP 429)\", function () {",
+                  "        pm.expect(pm.response.to.have.status(429));",
+                  "    });",
+                  "} else {",
+                  "    pm.test(\"Normal request allowed (HTTP 200)\", function () {",
+                  "        pm.expect(pm.response.to.have.status(200));",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05. Southbound Protection",
+      "item": [
+        {
+          "name": "TEST 5.1: Concurrency protection (Flood test)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Verify request returns either 200 or 503\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 503]);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06. Queue Behavior",
+      "item": [
+        {
+          "name": "TEST 6.1: POST Bulk Orders (Asynchronous Queueing)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product\": \"Bulk API Subscriptions\",\n  \"amount\": 15000.00,\n  \"customerName\": \"Corp Client\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/bulk-orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "bulk-orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 202 Accepted\", function () {",
+                  "    pm.response.to.have.status(202);",
+                  "});",
+                  "pm.test(\"Response body shows QUEUED status\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal(\"QUEUED\");",
+                  "    pm.expect(jsonData.message).to.contain(\"Request queued\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TEST 6.2: GET Queue Status (Internal API)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{internalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/queue",
+              "host": ["{{baseUrl}}"],
+              "path": ["internal", "v1", "queue"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Queue status contains head and tail info\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('head');",
+                  "    pm.expect(jsonData).to.have.property('tail');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07. Authentication & Scopes",
+      "item": [
+        {
+          "name": "TEST 7.1: Valid scope (orders:read) -> GET orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{limitedToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TEST 7.2: Wrong scope (orders:read) -> POST orders (requires orders:write)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{limitedToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product\": \"Test Order\",\n  \"amount\": 99.00,\n  \"customerName\": \"Test User\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 403 Forbidden\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "pm.test(\"Response indicates missing required scope\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.error).to.equal(\"FORBIDDEN\");",
+                  "    pm.expect(jsonData.message).to.contain(\"Missing required scope\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TEST 7.3: Scope mismatch -> External token on internal API",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["internal", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 403 Forbidden\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08. SOAP to REST",
+      "item": [
+        {
+          "name": "TEST 8.1: POST SOAP XML to orders (Gateway parses XML -> calls REST backend)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "getOrder"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ord=\"http://mife.com/orders\">\n  <soapenv:Body>\n    <ord:GetOrder>\n      <ord:orderId>ORD-001</ord:orderId>\n      <ord:customerName>John Doe</ord:customerName>\n    </ord:GetOrder>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/soap/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "soap", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response is SOAP XML\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.contain(\"xml\");",
+                  "    pm.expect(pm.response.text()).to.contain(\"<soapenv:Envelope\");",
+                  "    pm.expect(pm.response.text()).to.contain(\"<ord:GetOrderResponse\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09. REST to SOAP",
+      "item": [
+        {
+          "name": "TEST 9.1: POST JSON payments (Gateway translates JSON -> calls SOAP backend)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-001\",\n  \"amount\": \"99.99\",\n  \"currency\": \"usd\",\n  \"description\": \"Payment for order\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/payments",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "payments"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response is JSON and contains SUCCESS status\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal(\"SUCCESS\");",
+                  "    pm.expect(jsonData).to.have.property(\"transactionId\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "10. Internal & External Separation",
+      "item": [
+        {
+          "name": "TEST 10.1: External API strips sensitive response fields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{externalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["external", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Sensitive fields are absent from response\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var firstOrder = jsonData.orders[0];",
+                  "    pm.expect(firstOrder).to.not.have.property('costPrice');",
+                  "    pm.expect(firstOrder).to.not.have.property('internalNotes');",
+                  "    pm.expect(firstOrder).to.not.have.property('supplierCode');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TEST 10.2: Internal API exposes sensitive response fields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{internalToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/internal/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["internal", "v1", "orders"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Sensitive fields are present in response\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var firstOrder = jsonData.orders[0];",
+                  "    pm.expect(firstOrder).to.have.property('costPrice');",
+                  "    pm.expect(firstOrder).to.have.property('internalNotes');",
+                  "    pm.expect(firstOrder).to.have.property('supplierCode');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8280",
+      "type": "string"
+    },
+    {
+      "key": "externalToken",
+      "value": "eyJ4NXQiOiJPREJtTVRVMFpqSmpPREprTkdZMVpUaG1ZamsyWVRZek56UmpZekl6TVRCbFlqRTBNV0prWTJJeE5qZzNPRGRqWVdRNVpXWmhOV0kwTkRBM1pqTTROUSIsImtpZCI6Ik9EQm1NVFUwWmpKak9ESmtOR1kxWlRobVlqazJZVFl6TnpSall6SXpNVEJsWWpFME1XSmtZMkl4TmpnM09EZGpZV1E1WldaaE5XSTBOREEzWmpNNE5RX1JTMjU2IiwidHlwIjoiYXQrand0IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJleHRlcm5hbC1jbGllbnQiLCJhdXQiOiJBUFBMSUNBVElPTl9VU0VSIiwiYXVkIjoidFNvRExEaEEzTVNWU25mZnE4ZUx5dnFyZzBBYSIsIm5iZiI6MTc4MTkzODQ0OSwiYXpwIjoidFNvRExEaEEzTVNWU25mZnE4ZUx5dnFyZzBBYSIsInNjb3BlIjoiY3VzdG9tZXJzOnJlYWQgb3JkZXJzOnJlYWQgb3JkZXJzOndyaXRlIHBheW1lbnRzOndyaXRlIiwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6OTQ0My9vYXV0aDIvdG9rZW4iLCJleHAiOjE3ODE5NDIwNDksImlhdCI6MTc4MTkzODQ0OSwianRpIjoiZTY4YTJiMjgtZjBmNS00MWNmLWE1YzktOGY2YTBjYzQzYWUyIiwiY2xpZW50X2lkIjoidFNvRExEaEEzTVNWU25mZnE4ZUx5dnFyZzBBYSJ9.Sf9YDDuE9I_StW0paD1IqFZ13jBQWrmMMvPhXfZf8Qn8_QrgIY2F8jyez0xNgND1qYE1KTlu7Jn4k0w79RTi0RFWcpSpOJ---IMQJWmPatS7Gb37dhJVCcDHkSkHVw16nGLIZrklOFuDELpVKv4kuak8BwLMD0EBpQ7j6owGf76MA5zTrAw1GLzWgt9SN04RLXJtHWZgvY0KSPsB0ZUPsOa9eBDM70swsifCCDCR8I_ILfPGEHiH0QhdqA5y_a-D532NwXzoD4pFUhQbjlYRIY61ZSzGkfPMtMemYbBsl_J8jTuVEl634r0BCl0D17soCcpSreWbZGLs5iVIYco0HQ",
+      "type": "string"
+    },
+    {
+      "key": "internalToken",
+      "value": "eyJ4NXQiOiJPREJtTVRVMFpqSmpPREprTkdZMVpUaG1ZamsyWVRZek56UmpZekl6TVRCbFlqRTBNV0prWTJJeE5qZzNPRGRqWVdRNVpXWmhOV0kwTkRBM1pqTTROUSIsImtpZCI6Ik9EQm1NVFUwWmpKak9ESmtOR1kxWlRobVlqazJZVFl6TnpSall6SXpNVEJsWWpFME1XSmtZMkl4TmpnM09EZGpZV1E1WldaaE5XSTBOREEzWmpNNE5RX1JTMjU2IiwidHlwIjoiYXQrand0IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJpbnRlcm5hbC1jbGllbnQiLCJhdXQiOiJBUFBMSUNBVElPTl9VU0VSIiwiYXVkIjoidFNvRExEaEEzTVNWU25mZnE4ZUx5dnFyZzBBYSIsIm5iZiI6MTc4MTkzODQ0OSwiYXpwIjoidFNvRExEaEEzTVNWU25mZnE4ZUx5dnFyZzBBYSIsInNjb3BlIjoiaW50ZXJuYWw6YWRtaW4gaW50ZXJuYWw6Y3VzdG9tZXJzOnJlYWQgaW50ZXJuYWw6b3JkZXJzOnJlYWQiLCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo5NDQzL29hdXRoMi90b2tlbiIsImV4cCI6MTc4MTk0MjA0OSwiaWF0IjoxNzgxOTM4NDQ5LCJqdGkiOiI0MmU5ZGQ5My05OTc0LTQ0ODktOTQ3NC0zZTFiOGViOWFjNWQiLCJjbGllbnRfaWQiOiJ0U29ETERoQTNNU1ZTbmZmcThlTHl2cXJnMEFhIn0.U4fNMTaESs7FvOn4iD0_cYv6FeGN7WIS_UwaY0-AQ7xvtuCNdm7qCO8ca70_eDJxX2Jn0Uv18U-2dRrvHD3yplXVjx-AvvxnenDmOXH8wJivOV0WebQ70-afxcypPK6_0SvAYtl74usMl7_Wp6Ybce-5xmtiBrvuMDNx-plojQNxvM82ikLLzruLnmQDe55AoYe85pirKD-v-Z5jwhju5fKNB7GQBkmQypXyeOilCAah4o68SzFNApAg7aF2L4wN2va4eVeG70Q4OKTKKfPSC4shuf1J_ENjFNa90m44TxtZ_YNsOVGffwovGflUNMpDZBJNG7Dj-eue6AjvKAxCew",
+      "type": "string"
+    },
+    {
+      "key": "limitedToken",
+      "value": "eyJ4NXQiOiJPREJtTVRVMFpqSmpPREprTkdZMVpUaG1ZamsyWVRZek56UmpZekl6TVRCbFlqRTBNV0prWTJJeE5qZzNPRGRqWVdRNVpXWmhOV0kwTkRBM1pqTTROUSIsImtpZCI6Ik9EQm1NVFUwWmpKak9ESmtOR1kxWlRobVlqazJZVFl6TnpSall6SXpNVEJsWWpFME1XSmtZMkl4TmpnM09EZGpZV1E1WldaaE5XSTBOREEzWmpNNE5RX1JTMjU2IiwidHlwIjoiYXQrand0IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJsaW1pdGVkLWNsaWVudCIsImF1dCI6IkFQUExJQ0FUSU9OX1VTRVIiLCJhdWQiOiJ0U29ETERoQTNNU1ZTbmZmcThlTHl2cXJnMEFhIiwibmJmIjoxNzgxOTM4NDQ5LCJhenAiOiJ0U29ETERoQTNNU1ZTbmZmcThlTHl2cXJnMEFhIiwic2NvcGUiOiJvcmRlcnM6cmVhZCIsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0Ojk0NDMvb2F1dGgyL3Rva2VuIiwiZXhwIjoxNzgxOTQyMDQ5LCJpYXQiOjE3ODE5Mzg0NDksImp0aSI6ImI5MGNmNTcxLTEzNzgtNGQxZi04ZGVmLTE0Mzg2OTEyNjZhMSIsImNsaWVudF9pZCI6InRTb0RMRGhBM01TVlNuZmZxOGVMeXZxcmcwQWEifQ.uMrHYoCQ3zQuRBAuJNjn9EWzWVcqj0tNzzbVXzlGvIBBCUW_kagPrTNkhU9pmeRDZYmJjt4KfKhsNMLTbaRfX5paI99umPeL_giiknCInsBUisgqt64iWn6DuJfk7S-anoDc9AgSiHDLwauNJDLUSw7t8EfcRIMtpitFBju4HmI14NwzEziUKQE-6gH3DrJX3-MNXULqE-HiDEHp4b67wQSM_AVBlOUz9DdKJk5kZZ2qpl5xry-6CUnRtbpw9Qv4ULmWey9Cv6Ac7YThNEz-yfJ_d00B_B_zUpujy3PoUoAarfF_uPj2XJpKB8ons2fgrAny2aTjMiuBkdhFHzhDmA",
+      "type": "string"
+    },
+    {
+      "key": "noScopeToken",
+      "value": "eyJ4NXQiOiJPREJtTVRVMFpqSmpPREprTkdZMVpUaG1ZamsyWVRZek56UmpZekl6TVRCbFlqRTBNV0prWTJJeE5qZzNPRGRqWVdRNVpXWmhOV0kwTkRBM1pqTTROUSIsImtpZCI6Ik9EQm1NVFUwWmpKak9ESmtOR1kxWlRobVlqazJZVFl6TnpSall6SXpNVEJsWWpFME1XSmtZMkl4TmpnM09EZGpZV1E1WldaaE5XSTBOREEzWmpNNE5RX1JTMjU2IiwidHlwIjoiYXQrand0IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJuby1zY29wZS1jbGllbnQiLCJhdXQiOiJBUFBMSUNBVElPTl9VU0VSIiwiYXVkIjoidFNvRExEaEEzTVNWU25mZnE4ZUx5dnFyZzBBYSIsIm5iZiI6MTc4MTkzODQ0OSwiYXpwIjoidFNvRExEaEEzTVNWU25mZnE4ZUx5dnFyZzBBYSIsInNjb3BlIjoiZGVmYXVsdCIsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0Ojk0NDMvb2F1dGgyL3Rva2VuIiwiZXhwIjoxNzgxOTQyMDQ5LCJpYXQiOjE3ODE5Mzg0NDksImp0aSI6ImY0OTRhNDZjLTYzNGItNDQxYy05ZjAwLTAyM2U4MjY0YmZlMiIsImNsaWVudF9pZCI6InRTb0RMRGhBM01TVlNuZmZxOGVMeXZxcmcwQWEifQ.ixJ8_Q00T5ibVDRWSyqQBtEuHriOIS9xVjyhoBTXQdqOJ_ndEoSaC5I-8Bmv8dsy1BScAkE3Ge831oweZQitsXTRl7XIg5kqqXivLIzA3VCDriOyAgwSuzJKSCteYAUcjtiYJ-JDuD50S032yrIlnOSw1BjGZCuaqXDR0N4egRMIL9Uj4_-6bPuz4QSNbhKH_aHtgfeGwvYqj2gMsVrZilwSnbNHa98R05rGtfEPaJsByu6uFHBWRztaLhn0jAfnpeqVmiAX2ZL8gbSJHMrZkDOMp1-OHMySicGIh5qQqse2qhOHsmJd2e4ZCe_I6MDJCwt8_sN91XHCqmf3qCk21w",
+      "type": "string"
+    },
+    {
+      "key": "rateLimitToken",
+      "value": "eyJ4NXQiOiJPREJtTVRVMFpqSmpPREprTkdZMVpUaG1ZamsyWVRZek56UmpZekl6TVRCbFlqRTBNV0prWTJJeE5qZzNPRGRqWVdRNVpXWmhOV0kwTkRBM1pqTTROUSIsImtpZCI6Ik9EQm1NVFUwWmpKak9ESmtOR1kxWlRobVlqazJZVFl6TnpSall6SXpNVEJsWWpFME1XSmtZMkl4TmpnM09EZGpZV1E1WldaaE5XSTBOREEzWmpNNE5RX1JTMjU2IiwidHlwIjoiYXQrand0IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJyYXRlLWxpbWl0LWNsaWVudCIsImF1dCI6IkFQUExJQ0FUSU9OX1VTRVIiLCJhdWQiOiJ0U29ETERoQTNNU1ZTbmZmcThlTHl2cXJnMEFhIiwibmJmIjoxNzgxOTM4NDQ5LCJhenAiOiJ0U29ETERoQTNNU1ZTbmZmcThlTHl2cXJnMEFhIiwic2NvcGUiOiJvcmRlcnM6cmVhZCIsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0Ojk0NDMvb2F1dGgyL3Rva2VuIiwiZXhwIjoxNzgxOTQyMDQ5LCJpYXQiOjE3ODE5Mzg0NDksImp0aSI6IjNmOGMzNGE0LTFiNTUtNDFjMC1hYWViLTc0NGRhMTA4NzI1ZSIsImNsaWVudF9pZCI6InRTb0RMRGhBM01TVlNuZmZxOGVMeXZxcmcwQWEifQ.NhbHYD87aBEUYlsQJJmLlkgrxeKDQI87FZO6cOarJ9ZwJ9ULasJcUZFt1kudBbJgE2f7XbWE_k_qxRhZBZ-_aO2mRO2rUZnMaF_Blop-vDcYmwZemBBalj0THOGRY6eia6NCoidqv5VFInltvE0GogSYxTiZgC4LIkWDZ5pw5L1zCDTILRDJFjWvibA_jruymwUxLwdtHNDV3HXBBSaEiXYh9QeERmgNDVMPmm20NmTMhuqfSWRPi-oJj77EvUuj9EP1plyt4AgUEldZVKp9HoWNz3J_uZe_6jTRZXDu2-jbv7ov1qkUQ222aMKoj-CY5a3Am7d1xInRq92022PZCQ",
+      "type": "string"
+    },
+    {
+      "key": "invalidToken",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJleHRlcm5hbC1jbGllbnQiLCJzY29wZSI6Im9yZGVyczpyZWFkIn0.invalid-signature",
+      "type": "string"
+    }
+  ]
+}

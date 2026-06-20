@@ -3,37 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/tokens.env"
-
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
-
-PASS_COUNT=0
-FAIL_COUNT=0
-
-pass_test() {
-  PASS_COUNT=$((PASS_COUNT + 1))
-  echo -e "  ${GREEN}✓ PASS${NC}: $1"
-}
-
-fail_test() {
-  FAIL_COUNT=$((FAIL_COUNT + 1))
-  echo -e "  ${RED}✗ FAIL${NC}: $1"
-  [ -n "${2:-}" ] && echo -e "    ${RED}Reason: $2${NC}"
-}
-
-assert_status() {
-  local actual="$1"
-  local expected="$2"
-  local test_desc="$3"
-  if [ "$actual" = "$expected" ]; then
-    pass_test "$test_desc (HTTP $actual)"
-  else
-    fail_test "$test_desc" "Expected HTTP $expected, got HTTP $actual"
-  fi
-}
+source "$SCRIPT_DIR/test_helper.sh"
 
 assert_contains() {
   local body="$1"
@@ -46,18 +16,6 @@ assert_contains() {
   fi
 }
 
-print_summary() {
-  echo ""
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  echo -e "${BLUE}  Results: ${GREEN}$PASS_COUNT passed${NC}, ${RED}$FAIL_COUNT failed${NC}"
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  [ $FAIL_COUNT -gt 0 ] && exit 1 || exit 0
-}
-
-trap print_summary EXIT
-
-GATEWAY="http://localhost:8280"
-
 echo ""
 echo -e "${BLUE}╔══════════════════════════════════════════════════════╗${NC}"
 echo -e "${BLUE}║  TEST 03: Parameter Alignment (Req 3)                ║${NC}"
@@ -67,15 +25,11 @@ echo ""
 # TEST 3.1: Query parameter rewrite to Path (orderId query param)
 echo -e "${YELLOW}TEST 3.1: Send query parameter orderId, verify path rewrite to /orders/{id}${NC}"
 
-RESPONSE_PATH=$(curl -s -w "\n%{http_code}" \
-  -H "Authorization: Bearer $EXTERNAL_TOKEN" \
-  "$GATEWAY/external/v1/orders?orderId=ORD-002")
+call_api "GET" "$GATEWAY/external/v1/orders?orderId=ORD-002" \
+  -H "Authorization: Bearer $EXTERNAL_TOKEN"
 
-HTTP_STATUS_PATH=$(echo "$RESPONSE_PATH" | tail -n1)
-RESPONSE_BODY_PATH=$(echo "$RESPONSE_PATH" | sed '$d')
-
-assert_status "$HTTP_STATUS_PATH" "200" "Request with orderId query parameter returns 200"
-assert_contains "$RESPONSE_BODY_PATH" "ORD-002" "Response contains ORD-002 details"
+assert_status "$LAST_STATUS" "200" "Request with orderId query parameter returns 200"
+assert_contains "$LAST_BODY" "ORD-002" "Response contains ORD-002 details"
 
 # Verify mock backend logs to confirm path parameter mapping
 sleep 0.5
@@ -91,12 +45,10 @@ fi
 echo ""
 echo -e "${YELLOW}TEST 3.2: Send query parameter status=active, verify mapping to status=ACTIVE${NC}"
 
-RESPONSE_VAL=$(curl -s -w "\n%{http_code}" \
-  -H "Authorization: Bearer $EXTERNAL_TOKEN" \
-  "$GATEWAY/external/v1/orders?status=active")
+call_api "GET" "$GATEWAY/external/v1/orders?status=active" \
+  -H "Authorization: Bearer $EXTERNAL_TOKEN"
 
-HTTP_STATUS_VAL=$(echo "$RESPONSE_VAL" | tail -n1)
-assert_status "$HTTP_STATUS_VAL" "200" "Status filter request returns 200"
+assert_status "$LAST_STATUS" "200" "Status filter request returns 200"
 
 sleep 0.5
 BACKEND_LOGS_VAL=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
@@ -120,12 +72,10 @@ fi
 echo ""
 echo -e "${YELLOW}TEST 3.4: Call customers with include_details=true, verify mapping to detailLevel=FULL${NC}"
 
-RESPONSE_CUST=$(curl -s -w "\n%{http_code}" \
-  -H "Authorization: Bearer $EXTERNAL_TOKEN" \
-  "$GATEWAY/external/v1/customers/CUST-001?include_details=true")
+call_api "GET" "$GATEWAY/external/v1/customers/CUST-001?include_details=true" \
+  -H "Authorization: Bearer $EXTERNAL_TOKEN"
 
-HTTP_STATUS_CUST=$(echo "$RESPONSE_CUST" | tail -n1)
-assert_status "$HTTP_STATUS_CUST" "200" "Customers API returns 200"
+assert_status "$LAST_STATUS" "200" "Customers API returns 200"
 
 sleep 0.5
 BACKEND_LOGS_CUST=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")

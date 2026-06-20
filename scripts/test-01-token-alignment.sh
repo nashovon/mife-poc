@@ -3,49 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/tokens.env"
-
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
-
-PASS_COUNT=0
-FAIL_COUNT=0
-
-pass_test() {
-  PASS_COUNT=$((PASS_COUNT + 1))
-  echo -e "  ${GREEN}✓ PASS${NC}: $1"
-}
-
-fail_test() {
-  FAIL_COUNT=$((FAIL_COUNT + 1))
-  echo -e "  ${RED}✗ FAIL${NC}: $1"
-  [ -n "${2:-}" ] && echo -e "    ${RED}Reason: $2${NC}"
-}
-
-assert_status() {
-  local actual="$1"
-  local expected="$2"
-  local test_desc="$3"
-  if [ "$actual" = "$expected" ]; then
-    pass_test "$test_desc (HTTP $actual)"
-  else
-    fail_test "$test_desc" "Expected HTTP $expected, got HTTP $actual"
-  fi
-}
-
-print_summary() {
-  echo ""
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  echo -e "${BLUE}  Results: ${GREEN}$PASS_COUNT passed${NC}, ${RED}$FAIL_COUNT failed${NC}"
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  [ $FAIL_COUNT -gt 0 ] && exit 1 || exit 0
-}
-
-trap print_summary EXIT
-
-GATEWAY="http://localhost:8280"
+source "$SCRIPT_DIR/test_helper.sh"
 
 echo ""
 echo -e "${BLUE}╔══════════════════════════════════════════════════════╗${NC}"
@@ -55,9 +13,8 @@ echo ""
 
 # TEST 1.1: Valid token alignment
 echo -e "${YELLOW}TEST 1.1: Send valid NB token, check SB token generation${NC}"
-RESPONSE=$(curl -s -w "\n%{http_code}" -H "Authorization: Bearer $EXTERNAL_TOKEN" "$GATEWAY/external/v1/orders")
-HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
-assert_status "$HTTP_STATUS" "200" "Valid NB token returns 200"
+call_api "GET" "$GATEWAY/external/v1/orders" -H "Authorization: Bearer $EXTERNAL_TOKEN"
+assert_status "$LAST_STATUS" "200" "Valid NB token returns 200"
 
 # Check mock backend logs for token alignment headers
 sleep 0.5
@@ -87,19 +44,16 @@ fi
 # TEST 1.3: Invalid token rejected
 echo ""
 echo -e "${YELLOW}TEST 1.3: Send invalid NB token, verify rejection${NC}"
-RESPONSE_ERR=$(curl -s -w "\n%{http_code}" -H "Authorization: Bearer $INVALID_TOKEN" "$GATEWAY/external/v1/orders")
-HTTP_STATUS_ERR=$(echo "$RESPONSE_ERR" | tail -n1)
-RESPONSE_BODY_ERR=$(echo "$RESPONSE_ERR" | sed '$d')
-assert_status "$HTTP_STATUS_ERR" "401" "Invalid token rejected with 401"
-if echo "$RESPONSE_BODY_ERR" | grep -q "INVALID_TOKEN"; then
+call_api "GET" "$GATEWAY/external/v1/orders" -H "Authorization: Bearer $INVALID_TOKEN"
+assert_status "$LAST_STATUS" "401" "Invalid token rejected with 401"
+if echo "$LAST_BODY" | grep -q "INVALID_TOKEN"; then
   pass_test "Error response contains INVALID_TOKEN code"
 else
-  fail_test "Error response contains INVALID_TOKEN code" "Got body: $RESPONSE_BODY_ERR"
+  fail_test "Error response contains INVALID_TOKEN code" "Got body: $LAST_BODY"
 fi
 
 # TEST 1.4: Missing token rejected
 echo ""
 echo -e "${YELLOW}TEST 1.4: Send request without token, verify rejection${NC}"
-RESPONSE_MISSING=$(curl -s -w "\n%{http_code}" "$GATEWAY/external/v1/orders")
-HTTP_STATUS_MISSING=$(echo "$RESPONSE_MISSING" | tail -n1)
-assert_status "$HTTP_STATUS_MISSING" "401" "Missing token rejected with 401"
+call_api "GET" "$GATEWAY/external/v1/orders"
+assert_status "$LAST_STATUS" "401" "Missing token rejected with 401"

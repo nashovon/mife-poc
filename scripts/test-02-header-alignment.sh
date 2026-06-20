@@ -3,49 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/tokens.env"
-
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
-
-PASS_COUNT=0
-FAIL_COUNT=0
-
-pass_test() {
-  PASS_COUNT=$((PASS_COUNT + 1))
-  echo -e "  ${GREEN}✓ PASS${NC}: $1"
-}
-
-fail_test() {
-  FAIL_COUNT=$((FAIL_COUNT + 1))
-  echo -e "  ${RED}✗ FAIL${NC}: $1"
-  [ -n "${2:-}" ] && echo -e "    ${RED}Reason: $2${NC}"
-}
-
-assert_status() {
-  local actual="$1"
-  local expected="$2"
-  local test_desc="$3"
-  if [ "$actual" = "$expected" ]; then
-    pass_test "$test_desc (HTTP $actual)"
-  else
-    fail_test "$test_desc" "Expected HTTP $expected, got HTTP $actual"
-  fi
-}
-
-print_summary() {
-  echo ""
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  echo -e "${BLUE}  Results: ${GREEN}$PASS_COUNT passed${NC}, ${RED}$FAIL_COUNT failed${NC}"
-  echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-  [ $FAIL_COUNT -gt 0 ] && exit 1 || exit 0
-}
-
-trap print_summary EXIT
-
-GATEWAY="http://localhost:8280"
+source "$SCRIPT_DIR/test_helper.sh"
 
 echo ""
 echo -e "${BLUE}╔══════════════════════════════════════════════════════╗${NC}"
@@ -59,16 +17,14 @@ echo -e "${YELLOW}TEST 2.1: Send custom correlation and tracking headers, verify
 CORR_ID="test-correlation-12345"
 REQ_ID="test-request-67890"
 
-RESPONSE=$(curl -s -w "\n%{http_code}" \
+call_api "GET" "$GATEWAY/external/v1/orders" \
   -H "Authorization: Bearer $EXTERNAL_TOKEN" \
   -H "X-Correlation-ID: $CORR_ID" \
   -H "X-Request-ID: $REQ_ID" \
   -H "X-Client-Name: MyClientApp" \
-  -H "Cookie: session_id=abc123xyz" \
-  "$GATEWAY/external/v1/orders")
+  -H "Cookie: session_id=abc123xyz"
 
-HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
-assert_status "$HTTP_STATUS" "200" "Forwarded successfully"
+assert_status "$LAST_STATUS" "200" "Forwarded successfully"
 
 sleep 0.5
 BACKEND_LOGS=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
@@ -116,12 +72,10 @@ fi
 echo ""
 echo -e "${YELLOW}TEST 2.2: Send request without correlation ID, verify automatic generation${NC}"
 
-RESPONSE_GEN=$(curl -s -w "\n%{http_code}" \
-  -H "Authorization: Bearer $EXTERNAL_TOKEN" \
-  "$GATEWAY/external/v1/orders")
+call_api "GET" "$GATEWAY/external/v1/orders" \
+  -H "Authorization: Bearer $EXTERNAL_TOKEN"
 
-HTTP_STATUS_GEN=$(echo "$RESPONSE_GEN" | tail -n1)
-assert_status "$HTTP_STATUS_GEN" "200" "Request succeeded"
+assert_status "$LAST_STATUS" "200" "Request succeeded"
 
 sleep 0.5
 BACKEND_LOGS_GEN=$(docker logs mife-mock-backend --tail 40 2>/dev/null || echo "")
