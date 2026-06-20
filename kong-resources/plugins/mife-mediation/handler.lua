@@ -103,7 +103,7 @@ function MifeMediationHandler:access(conf)
 
   local payload = payload_or_err
   local scope = payload.scope or ""
-  local client_id = payload.client_id or payload.sub or "anonymous"
+  local client_id = payload.sub or payload.client_id or "anonymous"
   client_id = string.match(client_id, "([^@]+)") or client_id
 
   -- Determine required scope based on path and method
